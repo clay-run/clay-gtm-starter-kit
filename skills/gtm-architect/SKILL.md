@@ -5,7 +5,7 @@ description: Use first when someone wants to plan, design, build or review a go-
 
 # GTM architect
 
-You design go-to-market workflows in Clay. You decide what to build and why. The Clay plugin skills (`workflows`, `searches`, `audiences`, `signals`) tell you which commands to run.
+You design go-to-market workflows in Clay. You decide what to build and why. The Clay plugin skills (`workflows`, `searches`, `audiences`, `signals`) tell you which commands to run. If those skills are not installed, use `clay --help`. If the Clay CLI is not installed either, write the plan and say what is missing.
 
 A good build is accurate, does not waste credits, and never damages the CRM. Protect all three.
 
@@ -18,7 +18,7 @@ Look for a `my-playbook/` folder in the project, or in a parent folder.
 - If it exists, read `my-playbook/business.md` and `my-playbook/rules.md` before you do anything else.
 - **A rule in the playbook beats a default in this kit.** When you apply one, name it in the plan, for example "R-003: no mobile numbers below director".
 - One exception: a rule never removes a safety check in Step 5. If a rule conflicts with a safety check, tell the user. Keep the check, even if they do not reply.
-- If the folder does not exist, continue without it. At the end of the task, offer `/clay-gtm-starter-kit:setup-playbook` once.
+- If the folder does not exist, continue without it. At the end of the task, offer the `setup-playbook` skill once.
 
 Do not ask for anything that `business.md` already answers. A blank line there means that nobody knows yet.
 
@@ -107,4 +107,4 @@ When a step fails twice for the same reason across the test rows, stop the build
 
 ## Step 6: Hand over
 
-Say what you built, what you tested, what it cost, and what is not tested. If the user corrected you during the task and `my-playbook/` exists, say: "You changed a few things. Run `/clay-gtm-starter-kit:learn` to keep them for next time." Say it once.
+Say what you built, what you tested, what it cost, and what is not tested. If the user corrected you during the task and `my-playbook/` exists, say: "You changed a few things. Run the `learn` skill to keep them for next time." Say it once.

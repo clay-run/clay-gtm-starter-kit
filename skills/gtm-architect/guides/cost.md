@@ -1,6 +1,6 @@
 # Cost
 
-Never quote a price from memory. Prices depend on the workspace and the plan. Read them with the `workflows-discover-actions` skill, and use `workflows-optimize-credits` when a build costs too much.
+Never quote a price from memory. Prices depend on the workspace and the plan. Read them with the `workflows-discover-actions` skill, and use `workflows-optimize-credits` when a build costs too much. Without those skills, start with `clay --help`.
 
 ## Estimate
 

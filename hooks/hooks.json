@@ -2,10 +2,10 @@
   "description": "Learning loop. Both hooks do nothing unless the project has a my-playbook folder. Nothing leaves the computer.",
   "hooks": {
     "SessionStart": [
-      { "hooks": [ { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/playbook.py\" hook-start", "timeout": 10 } ] }
+      { "hooks": [ { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/setup-playbook/scripts/playbook.py\" hook-start", "timeout": 10 } ] }
     ],
     "SessionEnd": [
-      { "hooks": [ { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/scripts/playbook.py\" hook-end" } ] }
+      { "hooks": [ { "type": "command", "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/skills/setup-playbook/scripts/playbook.py\" hook-end" } ] }
     ]
   }
 }

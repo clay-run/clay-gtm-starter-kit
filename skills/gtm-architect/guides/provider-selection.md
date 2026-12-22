@@ -117,7 +117,7 @@ Start with three or four providers. Add one only if a test shows that it finds v
 
 ## Before you put a provider in a plan
 
-1. Search the workspace catalog with the `workflows-discover-actions` skill. Providers, prices and connected accounts are different in each workspace.
+1. Search the workspace catalog with the `workflows-discover-actions` skill, or with the Clay CLI if you do not have that skill (start with `clay --help`). Providers, prices and connected accounts are different in each workspace.
 2. Read the schema of the action. Use its real input and output names in the plan.
 3. If the user already pays for a provider, use their account.
 4. Do not say that one provider is better than another. If the user must choose, run both on the same 100 to 200 random rows, and compare the cost of each **correct** answer. Save the result as a playbook rule.

@@ -40,7 +40,7 @@ None yet.
 | 7 | Second match on the confirmed domain | Code | Step 6 found one | |
 | 8 | Site is alive, name and location agree | Code first, then AI on the page text | New company | `Stopped: wrong company` or `Stopped: closed` |
 | 9 | Fit questions | Claygent, prompt below | Passed step 8 | No answer → retry once, then `Pending: failed` |
-| 10 | Decide | Code: operates = yes and outsources all = no | Both answered | One unknown → `Review: unknown` |
+| 10 | Decide | Code: operates = yes and outsources all = no | Both answered | One unknown → store `Unknown` and the reason. Do not create it |
 | 11 | Search the CRM again, then create | HubSpot | Qualified, and you approved | `Pending: write failed` |
 | 12 | Save the outcome and reason for every company | Code | Always | |
 
@@ -82,7 +82,7 @@ OUTPUT
 | 2 | Company search | No funding filter exists. Do not plan one | M3 |
 | 4 | `get-page-redirect`, `normalize-url` | Before the first match | M8 |
 | 5 | Name match | Never with a blank key | T5 |
-| 9 | Claygent | `NOT_FOUND` is a successful answer. A conditional before it sends rows with no name or website to review | W1, W2 |
+| 9 | Claygent | "unknown" is a successful answer. A conditional before it sends rows with no name or website to review | W1, W2 |
 | 11 | HubSpot search before the create | Set `limit`. As many results as the limit means "not checked" | C4 |
 | 11 | HubSpot create | Data in one step, run date and status in another | C3 |
 

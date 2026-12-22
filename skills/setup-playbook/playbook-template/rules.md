@@ -1,6 +1,6 @@
 # Our rules
 
-These rules override the defaults in the starter kit. `/clay-gtm-starter-kit:learn` adds to this file, but only after you approve each rule. You can also edit it by hand.
+These rules override the defaults in the starter kit. The `learn` skill adds to this file, but only after you approve each rule. You can also edit it by hand.
 
 <!--
 Copy this shape for each rule.

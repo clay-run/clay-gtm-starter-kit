@@ -22,15 +22,15 @@ A waterfall, a formula or a database lookup needs no model. Try those first.
 
 ## Run it
 
-The script is `scripts/model_test.py` in this skill. It needs the Clay CLI and a test workflow. It makes one test step for each prompt and model, and sends the same rows to all of them.
+The script is `scripts/model_test.py` in the folder of the `gtm-architect` skill. Replace `<this-skill>` with the full path of that folder. It needs the Clay CLI and a test workflow. It makes one test step for each prompt and model, and sends the same rows to all of them.
 
 ```bash
 clay workflows create --name "Model test"
-python3 scripts/model_test.py models --workflow <id>
-python3 scripts/model_test.py plan --workflow <id> --prompt a.txt --prompt b.txt \
+python3 "<this-skill>/scripts/model_test.py" models --workflow <id>
+python3 "<this-skill>/scripts/model_test.py" plan --workflow <id> --prompt a.txt --prompt b.txt \
   --models <model 1>,<model 2> --web no --rows rows.csv --fields '{"parent":"Name of the parent"}'
-python3 scripts/model_test.py run
-python3 scripts/model_test.py clean
+python3 "<this-skill>/scripts/model_test.py" run
+python3 "<this-skill>/scripts/model_test.py" clean
 ```
 
 - `plan` shows the estimated credits, and runs nothing. **Show the number to the user, and wait for a yes.**

@@ -1,6 +1,6 @@
 {
   "name": "clay-gtm-starter-kit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "A starter kit for your own go-to-market architect. Plan and build Clay workflows for eight core use cases, then teach the kit how your team likes to build.",
   "author": { "name": "Clay" }
 }
