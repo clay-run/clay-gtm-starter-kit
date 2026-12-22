@@ -45,6 +45,8 @@ One full answer. One answer where nothing was found.
 
 The example where nothing was found is important. It shows the model that empty is allowed.
 
+**In a workflow, give "nothing found" its own word.** A Claygent that finds nothing can fail the step and stop the run, even when you allow an empty answer. Ask for `NOT_FOUND`, say that it is a good answer, and turn it into a blank in the next code step.
+
 ## Test it
 
 1. Run 5 to 10 real rows. Include a hard one and one where the right answer is empty.

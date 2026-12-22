@@ -4,7 +4,7 @@ Plan and build go-to-market workflows in Clay, with an assistant that starts fro
 
 **You get two things:**
 
-1. **A strong start.** Proven designs for eight use cases, a simple way to choose between Claygent and a waterfall, and safety checks that protect your credits and your CRM.
+1. **A strong start.** Practical designs for eight use cases, a simple way to choose between Claygent and a waterfall, and safety checks that protect your credits and your CRM.
 2. **A system that becomes yours.** When you correct the architect, it can turn that correction into a rule. Next time, it builds your way.
 
 ## Install

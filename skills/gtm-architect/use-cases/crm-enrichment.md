@@ -4,68 +4,137 @@
 
 New companies are `tam-sourcing.md`. Parent and child links are `account-hierarchies.md`.
 
+Numbers marked *(measured)* come from real builds. They are examples, not promises. Measure your own.
+
 ## What good looks like
 
-- Fill rate and accuracy for each field.
+- Fill rate and accuracy for each field, before and after.
 - The share of records with **all** the required fields. Five fields at 80% each can leave less than half of the records complete.
-- Nobody lost good data.
+- Nobody lost good data, and no record changed owner by accident.
 
 ## Ask first
 
 1. Which fields matter, and what does each one drive?
-2. Fill blanks only, or replace old values too? *Recommend blanks only to start.*
+2. Fill blanks only, or replace old values too? *Recommend blanks only to start. Replace only a value that failed a check.*
 3. Which records are off limits? *Recommend no replaced values and no merges on open deals, or on fields that people edit by hand. Blanks can be filled.*
-4. One time or ongoing? *Recommend one backfill, then records older than 90 days.*
+4. One time or ongoing? *Recommend one backfill, then a refresh that starts from a change, with a slow schedule as a safety net.*
 
-## Best way to build it
+Before you design, **read each field through the real connection.** A CRM can report a hidden field as "does not exist", and one hidden field can fail the whole request. Confirm that you are not in a sandbox.
 
-**Order matters: remove duplicates, fix hierarchies, then enrich.** If you enrich first, you pay for records that you are about to merge.
+## Order of work
 
-| Job | Method |
+**Accounts first: remove duplicates, link hierarchies, enrich. Then contacts.** If you enrich first, you pay for records that you are about to merge. If you clean contacts first, you match them to accounts that will disappear.
+
+Use one workflow for accounts and one for contacts.
+
+## 1. Look before you spend
+
+Free, and it decides the rest of the plan.
+
+- Get the fill rate of each field. Read 20 records.
+- Blank the junk before you match anything: "N/A", "test", placeholder LinkedIn links, team inboxes.
+- Count what you can remove from scope: merged records, closed companies, contacts with no name and no email, accounts that nobody works.
+- Take a **random** sample for tests. The first 50 rows are often the oldest.
+
+## 2. Duplicates
+
+1. Clean domains, LinkedIn pages and names on every record. See `../guides/formulas.md`.
+2. Group accounts that share a domain, an external ID or a LinkedIn page. Group contacts by email or personal LinkedIn page, after the accounts are done.
+3. **Recommend a merge only when two independent keys agree.** Central phone numbers and shared inboxes join unrelated records. Do not trust an email or LinkedIn page that three or more different names share.
+4. **Hold out possible subsidiaries.** Any group with different HQ countries or different LinkedIn company pages goes to `account-hierarchies.md`, not to the merge list.
+5. Send groups that match on name only to a person.
+6. Pick the record to keep with a fixed order: customer or open deal, then has an owner, then most contacts, then oldest. Two customers, or two open deals, go to a person.
+7. **Mark the merge. Do not run it.** Write "merge into: ID" to a field and let a CRM admin approve it. A wrong merge is very hard to undo.
+
+**Danger: an empty key matches everything.** A lookup for a blank domain can return every account that has no domain. Never run a match step with an empty key.
+
+## 3. Accounts
+
+1. **Check the domain against the company name before you enrich.** Read the website itself. Do not enrich by the stored domain and then compare the result with the same domain, because a wrong domain always passes that test. A filled domain can be a parent's brand site, a blog or a parked page. In one CRM, 9% of stored domains belonged to another company *(measured)*. If it fails, find the right one or stop. Do not enrich the wrong company.
+2. **Is it still active?** Stop for closed companies. If the check itself failed, that is "unknown", not "closed".
+3. **One company enrichment,** then a waterfall for each field that is still blank.
+4. **Guard against zero.** Providers return 0 for "unknown". Without a guard, the waterfall stops at 0 and saves it.
+5. **Compare with what is there** before you replace anything:
+
+| Field | Keep the CRM value when | Replace it when |
+|---|---|---|
+| Domain | It belongs to this company | It failed the name check and you found the right one |
+| Headcount | The new value is only a count of online profiles | The new value is reported by the company, or a total estimate, and the CRM value is old |
+| Revenue | Almost always | A public filing says so. Send other large differences to the account owner |
+| Industry, country | It is set | It is blank, and the new value is an exact picklist value |
+| Parent account | It is set | Never automatically |
+| Owner, stage, hand-edited fields | Always | Never |
+
+**Who edited it last?** If the CRM cannot tell you, treat the field as edited by hand. Write the new value to a "suggested" field, and let the owner accept it with a checkbox.
+
+**Why headcounts disagree:** a count of online profiles is not the number of employees. In one test the median was 20% low, and the error went both ways, so no fixed correction works *(measured)*. Save the basis next to the number: reported, estimated or profile count. Then ask what the number drives. Two sources that disagree on the count often agree on "more than 50".
+
+**A quick way to find wrong accounts:** divide the found revenue by the CRM revenue. When the result is under 0.2 or over 5, the cause is usually the wrong domain, a merged company, or a parent's numbers on a subsidiary. Look at these first.
+
+## 4. Contacts
+
+Do these in order. Each step decides who gets the next one.
+
+1. **Validate the stored email.** Put every contact in one group: valid, catch-all, personal, shared inbox, invalid, or none. Buy nothing yet.
+2. **Check the current job once,** before you buy any email or mobile. Match on the company domain first and the name second. Before you call it a move, check if the old company was renamed or bought. The profile then shows a closed job and a "new" company. Use these groups, because each one needs a different fix:
+
+| Group | Do this |
 |---|---|
-| Prove value first | Enrich a random sample of about 50 rows and compare. Ask first, with the cost |
-| Fill gaps | Backfill |
-| Stay current | Refresh on a schedule, old records only |
-| Too many duplicates | Cleanup |
-| Contacts have left | Contact check |
+| Same company, same job | Keep. Buy only what is missing or failed |
+| Same company, new title | Update the title. This is not a job change |
+| Moved | Mark the old record. Keep it. Offer a new contact at the new company |
+| **Never worked there** | The record is wrong, not old. Find the right person again before you do anything else |
+| Not clear | "No longer listed" with no end date is missing data, not a move. Change nothing |
 
-## Backfill
+   Ignore board, advisor and investor roles when you decide the current employer. Many people never close an old job on their profile. Two open jobs is "not clear", not "same company".
 
-1. **Look at the data.** Leave out records that are marked for a merge. Get the fill rate of each field and read 20 records.
-2. **Check what is there before you replace it.** Check that the stored domain works and is the right one. This is often the largest saving. Contacts and their emails are a separate workflow (Contact check).
-3. **Confirm the company:** correct domain, still active. Stop here for records that fail.
-4. **Make one company enrichment.** Then use a waterfall for each field that is still blank.
-5. **Match the CRM format.** Industry, country and other picklists must use the exact values that the CRM allows.
-6. **Write by record ID, blanks only.** Keep the old value, the new value and the source for each change.
-7. **Add a "last enriched" date,** so the next run skips fresh records. If the field does not exist, ask before you create it.
+3. **When a person has moved, stop using the old company** as an input. If it stays as a fallback, every email and phone step searches at the wrong employer.
+4. **Find an email only where the stored one is missing or failed,** or the person moved and you want to follow them. Put "the stored email failed" as the first condition on every paid step. This is usually the largest saving in the whole project.
+5. **If the search returns the same address that just failed, save nothing.** Providers share old data. Agreement on a bad address is not proof.
+6. **Check whose email it is.** A validator tests the mailbox, not the person. If the domain is not the current employer's, or the address has no part of the person's name, send it to review.
+7. **Mobiles:** first group the stored numbers. The same number on several people at one company is the switchboard. Then buy mobiles only for priority people whose number is missing, invalid or a landline. Report "valid" and "mobile" as two numbers.
 
-## Cleanup: duplicates
+A catch-all address is its own group. If the validator confirms that specific address, use it. If not, keep it apart so that the sender can limit it.
 
-1. Clean domains, LinkedIn pages and names on every record.
-2. Group records that share a strong key: domain, external ID or LinkedIn page. For contacts, use the email or the personal LinkedIn page.
-3. **Hold out possible subsidiaries.** Any group with different HQ countries or different LinkedIn company pages goes to `account-hierarchies.md`, not to the merge list.
-4. Send groups that match on name only to a person.
-5. Pick the record to keep with a fixed order: customer or open deal, then has an owner, then most contacts, then oldest. Two customers, or two open deals, go to a person.
-6. **Mark the merge. Do not run it.** Write "merge into: ID" to a field and let a CRM admin approve it. A wrong merge is very hard to undo.
+## 5. Write back
 
-## Contact check
+This is where a good build damages a CRM. Check every line.
 
-1. Validate the stored email first.
-2. Look up the current job. Put each person in one group: same job, promoted, moved, or unknown.
-3. **Moved:** keep the old record and mark it. Create a new contact at the new company if you want to follow them.
-4. Buy a new email only for people who moved, or whose email failed.
+1. **Turn on "ignore blank values".** Then also require at least one real value before the write runs. If not, the record gets an "enriched" date with nothing in it.
+2. **Put the identity check in the write condition.** Builds often find "wrong person" and then save that person's title anyway.
+3. **Turn off assignment rules** for the update, if your CRM has them. An update can trigger them and change the owner.
+4. **Write by record ID.** Before you create a record, search again with the old domain and the new one. In a CRM with leads and contacts, search both, and keep the two IDs in separate fields.
+5. **Match the format.** Picklists must use the exact values that the CRM allows. One bad value or field name can reject the whole update.
+6. **Write the "last enriched" date in a separate step,** only after the CRM confirms the first write. If the field does not exist, ask before you create it.
+7. **Keep the old value, the new value and the source** for each change, so you can undo it.
+8. Start with 5 records. Open them in the CRM and read them.
 
-## Mistakes to avoid
+An update that ignores blanks cannot clear a field. If a wrong value must go, handle it as a separate, approved list.
 
-- A blank result overwrites a good value. Turn on the setting that skips empty values.
-- You trust a CRM domain because the field is full.
-- You test the first 50 rows. They are often the oldest. Use a random sample.
-- A new industry value does not exist in the picklist and the write fails.
+## 6. Stay current
+
+**Time decides when to look. The evidence decides what to write.** Do not replace a value only because it is 90 days old.
+
+- Contacts: use a job change signal where you can. Check the rest on a slow schedule.
+- Accounts: re-check records older than 90 days, and those with an open deal or new activity first.
+- Turning on a workflow with an audience trigger can start a run for everyone who is already in it. Make every write safe to repeat, and test with a small audience.
+
+## Budget
+
+A budget is usually too small for every record. Do not spread it thin. Rank the records, then finish one group before the next:
+
+1. Free checks on everything.
+2. Low cost validation on contacts that someone will use.
+3. Accounts with an owner, an open deal or a good fit.
+4. Contacts at those accounts who are in the right role.
+5. Mobiles for the best of those.
+
+Give each line a number of rows and a highest price, so the total can be checked. Show the customer where the budget stops, and what each next group costs. Then read your own rules again: the number of rows that they send to a step must fit its line.
+
+## Test
+
+Use random records, plus these: a complete record (must not change), one with a wrong domain, a closed company (must stop), a person who moved, a person who never worked there, and two duplicates.
 
 ## Example
 
-> "Our CRM is a mess. 12,000 accounts, half have no industry or headcount."
-
-- **Workflow 1, cleanup:** clean domains → group → 900 possible duplicates → admin review list.
-- **Workflow 2, backfill:** validate domain → active? → one company enrichment → waterfall for headcount gaps → match picklists → write blanks only.
-- **Test rows:** a complete record (must not change), a blank one, a closed company (must stop), and two duplicates.
+Read `../examples/crm-plan.md` for a full plan.

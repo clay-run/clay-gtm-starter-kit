@@ -63,10 +63,20 @@ Read the guides that the build needs:
 - `guides/data-checks.md`: how to know a value is right.
 - `guides/prompts.md`: before you write any Claygent or AI prompt.
 - `guides/cost.md`: before you state any cost.
+- `guides/formulas.md`: tested formulas for keys, waterfalls, final values, scores and rep assignment. Use them, do not write new ones.
 
-Then use `plan-template.md`. See `examples/automated-inbound-plan.md` for how much detail to give. Keep it short: about two minutes to read for one workflow. Every step says what it does, what must be true for it to run, and what happens when it finds nothing.
+Then use `plan-template.md`. Read the closest example for how much detail to give: `examples/automated-inbound-plan.md`, `examples/tam-plan.md` or `examples/crm-plan.md`. Keep it short: about two minutes to read for one workflow. Every step says what it does, what must be true for it to run, and what happens when it finds nothing.
 
 **Stop and get approval before you create or change anything in Clay.** An explicit request to build with no open questions counts as approval for the build and the small test. It does not cover the full run or writes to a live CRM. A new CRM field needs its own yes.
+
+**Then read your own plan as a critic.** Fix what you find before you show it:
+
+- What is the hard part of this request? Does the plan solve it, or only describe it?
+- Does each check block a later step? A check that nothing reads is a waste.
+- What happens to a record that fails, is unknown or matches twice? None may disappear.
+- Does the code apply every rule that the text states? Run it with the exceptions, such as a person who asked for contact but has a low score.
+- Do the numbers add up to the budget that the user gave?
+- Did you state anything as fact that you only assume? Mark it.
 
 ## Step 5: Build and test
 

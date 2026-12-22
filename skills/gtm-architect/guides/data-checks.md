@@ -4,7 +4,7 @@ Empty is honest. Wrong is expensive. Check each value before another step depend
 
 ## Company
 
-- **Clean the domain** down to its root and follow redirects. Keep both the original and the final domain. A redirect can mean a rebrand or an acquisition. Reject social links, directories, site builders and free email domains.
+- **Clean the domain** down to its root and follow redirects. Keep both the original and the final domain. A redirect can mean a rebrand or an acquisition. A social link, a directory, a booking page or a site builder address is not a company domain. For small local businesses, keep it with a label and block every step that uses a domain.
 - **Confirm the site belongs to the company.** Names collide. Check the location or the product as well.
 - **Confirm the company still operates.** Mark it active, acquired or closed. Paid steps run only on active companies. For hierarchy work, keep acquired companies, because they are often the child you need. A failed check does not count as active.
 - **Do not copy a parent's numbers** onto a subsidiary.
@@ -20,7 +20,7 @@ Empty is honest. Wrong is expensive. Check each value before another step depend
 ## Email and phone
 
 - A validator decides if an email is deliverable. An AI does not.
-- Report **catch-all** domains as their own group. They are not valid and not invalid.
+- Report **catch-all** domains as their own group. They are not valid and not invalid. If the validator confirms the specific address, use it.
 - A deliverable email at an old employer is useless. Check it against the current company.
 - A valid phone number is not always a mobile. Keep the line type.
 - Rules for calls and email differ by country. Ask the user which apply. If nobody knows, hold the contact back and write the reason. A blank looks like a miss.
@@ -44,4 +44,6 @@ Every event needs a **date**, a **source link**, and proof that it is about **th
 
 ## Report two numbers
 
-For each field, give the **fill rate** (how many rows have a value) and the **accuracy** (how many are right when you check 20 by hand). A high fill rate with wrong values is a bad result.
+For each field, give the **fill rate** (how many rows have a value) and the **accuracy** (how many are right when you check them by hand). A high fill rate with wrong values is a bad result.
+
+Reading 20 rows finds what is broken. It is too few to state a percentage. For a number that you report, check 100 or more.

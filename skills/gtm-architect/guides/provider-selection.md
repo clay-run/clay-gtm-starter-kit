@@ -62,9 +62,11 @@ A job post that asks for experience with a tool shows that they hire for it. It 
 
 ## How to build a waterfall
 
+**First try a better key, then another provider.** When a provider finds nothing, the domain or the name is often wrong. Find the LinkedIn company page and ask the same provider again. That usually helps more than a fourth provider with the same bad key.
+
 1. Put the best value first. That is price divided by how often it finds an answer, not the lowest price.
-2. Each step runs only if every step before it came back empty. Test the value, not only the status. A step can succeed and return nothing.
-3. Validate after each step, not at the end. If an email fails, the next provider gets a chance.
+2. Each step runs only if every step before it came back empty. Test the value, not only the status. A step can succeed and return nothing, or return 0 for "unknown". See `formulas.md`.
+3. Validate after each step, not at the end, unless the waterfall that you use already does it. If an email fails, the next provider gets a chance.
 4. Stop at the first valid answer.
 5. Keep the name of the provider that found it. After 50 rows you will know which ones to remove.
 
@@ -81,4 +83,4 @@ Three or four providers is usually enough. If the last one finds almost nothing,
 
 Before you name a provider, search the workspace catalog with the `workflows-discover-actions` skill. Providers, prices and connected accounts are different in each workspace. If the user already pays for a provider, use their own account for it.
 
-Not sure which is better? Run both on the same 50 rows. Compare the number of correct answers and the cost per correct answer. Your own data is better evidence than any default here. Then save the result as a playbook rule.
+Not sure which is better? Run both on the same 100 to 200 random rows. Compare the number of correct answers and the cost per correct answer. Your own data is better evidence than any default here. Then save the result as a playbook rule.
