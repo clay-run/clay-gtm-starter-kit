@@ -4,14 +4,7 @@
 
 If the list is compared with the CRM and saved there as the source of truth, use `tam-sourcing.md`.
 
-Numbers marked *(measured)* come from real builds. They are examples, not promises. Measure your own.
-
-## What good looks like
-
-- Each person does the job you sell to, and still works there.
-- Contacts are spread across accounts. A total can hide accounts with nobody.
-- You can say why an account is empty: never searched, searched with nobody found, or everyone rejected.
-- You know the cost per usable contact, not only per row.
+**Clay notes for this build:** the ones on this page, plus these in `../guides/clay-notes.md`: all of E (emails, phones and profiles), W2, W5, W8, W12 (workflows), T1, T2, T6, T10 (tables).
 
 ## Ask first
 
@@ -41,6 +34,10 @@ Decide this before you write a title list. **Look at where the contract is signe
 
 **Small and local businesses are a different job.** Many owners have no professional profile. Their names are on the team page, the legal page and public registers. For 159 local contractors, databases found 23 contacts and the web found 136 *(measured)*. Try the low cost search first. When it finds fewer than 2 people, use Claygent and ask for the page that names each person. One specialist database did very well for one trade, so test on 50 accounts before you choose.
 
+> **Clay P1.** OpenMart (`openmart-find-smb-decision-makers`) looks at the business **and** its parent. For a store in a chain, it can return the chief executive of the chain. **Do:** use it only for independents. For a chain, search the corporate domain for the function that signs. *(seen in builds)*
+>
+> **Clay P2.** The same action adds a charge for each email and each phone that it finds. It can also return the business itself as a "person". **Do:** leave `include_emails` and `include_phone_numbers` off. Buy contact details later, for the people you chose. Drop each result where the name is the company name. *(seen in builds)*
+
 ## Steps
 
 ### 1. Accounts
@@ -61,6 +58,17 @@ Decide this before you write a title list. **Look at where the contract is signe
 ### 3. Search wide, but thin
 
 1. Get only name, title and profile. Contact details come later.
+
+> **Clay P3.** In `cpj-find-lists-of-people-v2` (Find contacts at company), the type for a website is `company_domain`. The value `domain` stops the step with an error. **Do:** set `company_identifier_type` to `company_domain`, or leave it empty. *(tested, 2026-12-22)*
+>
+> **Clay P4.** The same action returns 10 people at most. With `identifiers_only` on, it returns up to 500, with name, title and profile only. Exactly 500 means that the list was cut, and nothing tells you. **Do:** turn on `identifiers_only`. At 500, split by level or function. *(tested, 2026-12-22)*
+>
+> **Clay P5.** When a list is cut at its limit, the same search returns **different people** each time. Two equal searches with a limit of 200 differed in 40 of 199 people *(measured)*. So you cannot get the rest with a second run. **Do:** split the search until each part is below the limit. Save the result once, and use the saved list in each later step. *(tested, 2026-12-22)*
+>
+> **Clay P6.** The text in the cell ("Found 40 people") counts all matches, not the people that you received. **Do:** count with `{{Finder}}?.people?.length || 0`. *(seen in builds)*
+>
+> **Clay P7.** A people search **inside a workflow** returns 50 records at most. It takes a value for each run in `clay.filter_to_companies(...)`, but a city filter refused one. **Do:** send one company for each run, keep the titles narrow, and filter the rest in code. *(seen in builds)*
+
 2. **Watch for exactly 10, 50 or 500 results from one company.** The search probably hit a limit. Split it by level or function, so that the parts do not overlap.
 3. **Join all the searches and remove duplicates before you go on.** "Chief People and Strategy Officer" matches both HR and strategy, and you would pay twice. Use the cleaned profile link as the key. Check across offices of the same parent too.
 
@@ -68,16 +76,7 @@ Decide this before you write a title list. **Look at where the contract is signe
 
 Use code for clear titles and AI for the rest. Give the AI the title, the headcount, the industry and what you sell. Use a fixed list: decision maker, champion, influencer, not a fit.
 
-**Titles that fool a simple filter:**
-
-| Title | The trap |
-|---|---|
-| Vice President | Contains "President" |
-| VP at a bank | Can be a branch manager |
-| HR Business Partner | Not a partner in the firm |
-| Executive Administrator to the CFO | Not the CFO |
-| Head of Mobility at a phone company | That is the product, not the car fleet |
-| "Roofer" at a very small firm | Can be the owner |
+A simple filter fails on "Vice President" (contains "President"), a VP at a bank (can be a branch manager), "HR Business Partner", and "Executive Administrator to the CFO". At a very small firm, the "roofer" can be the owner.
 
 ### 5. Rank, check, then rank again
 
@@ -95,9 +94,12 @@ Search titles are often old, so your top 3 can include someone who left.
 1. **Close functions.** For security: risk, facilities, legal, operations. At a small company: the founder or the operations lead.
 2. **The same company by domain** if you searched by company page, or the other way around.
 3. **The parent company, without the country filter.** Group staff are listed where they sit. Rank people in your market first.
+
+> **Clay P8.** Staff of a brand are often listed under the parent, in another country. For two hotel brands, a search on their own domain found 0 people, and a search on the parent found 23. All of them were outside the target country *(measured)*. **Do:** remove the country filter for this search. *(seen in builds)*
+
 4. **The web,** with a link that proves each person's role.
 
-Then rank **all** the people again together. Do not only add the new ones at the end. Mark each fallback person, such as "closest owner, no RevOps title".
+Then rank **all** the people again together. Mark each fallback person, such as "closest owner, no RevOps title".
 
 On 99 accounts, this moved the number of empty accounts from 30 to 2, and qualified people from 255 to 581 *(measured, one build)*.
 
@@ -109,9 +111,9 @@ Test the running total, not "is it empty?". See `../guides/formulas.md`.
 
 1. Clean the name first. Remove "Dr" and "Mr". Reject values such as "########" or "redacted", because they count as filled. Require a first and a last name.
 2. **If the profile came from a name search, prove it.** The current employer must match the account by name, and the country must fit. In one build, 192 of 398 profiles belonged to someone with the same name *(measured)*.
-3. Waterfall for the email, with a check after each step.
+3. Waterfall for the email, with a check after each step (E3 to E6).
 4. **Is it this person's email?** A valid address can belong to a colleague. In one build, a manager's address came back for 58 of 200 people, valid each time *(measured)*. The address must contain part of the person's name. If its domain is different from the account's, send it to review. It can be a sister brand.
-5. Mobiles last, for the best accounts. "Valid number" does not mean "mobile". Report both.
+5. Mobiles last, for the best accounts. "Valid number" does not mean "mobile". Report both. Choose the source by country (E10).
 6. Keep info@ and main phone lines in a separate "company contact" field. Never write to them with a person's name.
 
 7. **May you contact them?** The rules for cold email and calls are different in each country, and some need consent first. Give each person a "contact basis" field, and let the customer's legal adviser decide. Do not guess.

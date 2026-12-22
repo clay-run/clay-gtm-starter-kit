@@ -18,6 +18,13 @@ For more than one workflow, repeat this table for each. Say what must finish bef
 |---|---|---|---|---|
 | 1 | | Trigger, code, lookup, waterfall, Claygent, validator or write | | |
 
+## Clay settings
+The settings that stop a silent failure. One row for each Clay note that applies to this plan. Name the real action and the real input.
+
+| Step | Action or part of Clay | Setting or condition | Note |
+|---|---|---|---|
+| | | | such as H1 |
+
 ## Fields
 "Written to" can be a CRM field or "Clay only". Mark each CRM field that does not exist yet.
 

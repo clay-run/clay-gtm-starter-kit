@@ -59,6 +59,18 @@ The signal sees only future moves, so check the 2,400 contacts first.
 ## Volume, before launch
 If 900 people are watched and about 15% move each year *(guess)*, that is about 11 moves a month before the fit check, or fewer than 1 per rep per week. The first check of the past will find many more at once, so those go out over four weeks, newest first.
 
+## Clay settings
+
+| Step | Action or part of Clay | Setting or condition | Note |
+|---|---|---|---|
+| 1.2 | `cpj-enrich-person` | A move needs an `end_date` on the old job | R3 |
+| 1.4 | Audiences | Save under the original key, not under the link that comes back | A6 |
+| 2 | Job change signal | Read `origin.recordId` to find the watched person | G4 |
+| 2 | Segment trigger | First on a segment of 5 people. Stop if a status is set | A9 |
+| 2.4 | CRM lookup | Only with a clean domain. Set `limit` | C4, C5 |
+| 2.6 | `cpj-enrich-company-v2` | The 100 to 3,000 rule uses `size` | R2 |
+| 2.7 | Validator | A clear pass only | E6 |
+
 ## Cost
 
 | Line | Rows at most |

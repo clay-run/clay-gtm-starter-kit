@@ -62,6 +62,18 @@ Alder Foods owns Birch Bakeries, and Birch owns Clover Snacks. A fund owns 70% o
 | Birch | Alder | Alder | Open deal, other owner → approval |
 | Alder | None | Alder | Fund saved as investor |
 
+## Clay settings
+
+| Step | Action or part of Clay | Setting or condition | Note |
+|---|---|---|---|
+| 1.1 | `get-page-redirect`, `normalize-url` | On the child and on each parent. Compare the two roots | H7 |
+| 1.2 | Claygent in a workflow | Returns `NOT_FOUND` as a successful answer | W1 |
+| 1.3 | `cpj-enrich-company-hierarchies` | Use the family only if `resolved_input_company.domain` is our domain or a confirmed alias | H1 |
+| 1.3 | `magellan-find-pe-ownership` | Only when step 1.2 says "investor". `pe_firm_name` goes to the investor field, never to the parent | H6 |
+| 1.7 | Salesforce lookup | Runs only when the domain or LinkedIn page is filled. Get all matches | C5 |
+| 3 | `update-object` | `removeNullValues: true`, by record ID, one record for each run | C2, W11 |
+| Test | Salesforce connection | Read `IsSandbox` first | W15 |
+
 ## Cost
 
 | Line | Accounts at most |

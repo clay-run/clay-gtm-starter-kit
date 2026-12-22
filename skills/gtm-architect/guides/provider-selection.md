@@ -22,19 +22,24 @@ When two rows fit, use the lower cost option that you can check.
 
 ## Defaults by field
 
-| Field | Default | Why |
+The names are examples of what is in Clay's catalog. They are not a ranking. Search the workspace catalog before you put one in a plan.
+
+| Field | Default | Actions in Clay |
 |---|---|---|
-| Company website | Check the one on file, then Claygent | It is public, and stored domains are often old |
-| Company description, products, target customer | Claygent, company site first | Providers have generic text. The site has the real answer |
-| Industry, headcount, HQ | One company enrichment, then a waterfall for the gaps | Core firmographics are what databases do best |
-| Revenue | Waterfall. Use Claygent first for public companies | Public companies publish it. For private ones it is an estimate, so label it |
-| Funding and news | Claygent or a Clay signal | Public, and the date matters |
-| Personal LinkedIn profile | See below | |
-| Work email | Validate the one on file, then waterfall plus validator | It is not public. Never ask an AI to guess it |
-| Mobile number | Waterfall plus validator, priority people only | Usually the most expensive contact field |
-| Tech stack | See below | |
-| Open jobs | Jobs data source, or Claygent on the careers page | Public. Always keep the posting date |
-| Parent company | Claygent to screen, then a hierarchy enrichment | Most companies have no parent, so screen before you pay |
+| Company website | Check the one on file, then Claygent | `get-page-redirect`, `normalize-url` |
+| Description, products, customers | Claygent, company site first | |
+| Industry, size, HQ | One company enrichment, then a waterfall for the gaps | `cpj-enrich-company-v2`. Use `size` for limits, not `employee_count` |
+| Headcount growth | One lookup | `cpj-get-company-employee-growth-v2` (D13) |
+| Revenue | Waterfall. Claygent first for public companies | It is an estimate for private companies, so label it |
+| Funding | One lookup | `enrich-crm-enrich-company-latest-funding` (D12) |
+| News and events | A Clay signal, or one lookup | `predict-leads-get-events-for-company-v3` |
+| Personal LinkedIn profile | See below | `cpj-enrich-person-from-search` (E13) |
+| Work email | Validate the one on file, then waterfall plus validator | `clay-infer-email` first (E3), then finders. Validator: `enrichley-verify-email` (E4) |
+| Mobile number | Waterfall plus validator, priority people only | By region (E10). Validator: `trestle-validate-number-v2` (E9) |
+| Tech stack | See below | D1 to D7 |
+| Open jobs | Jobs data source, or Claygent | `cpj-find-lists-of-jobs`, `theirstack-find-jobs` (D8 to D11) |
+| Topic intent | Only with a second reason | `bombora-find-company-topic-intent`, `intentsify-find-company-topic-intent` (D14) |
+| Parent company | Claygent to screen, then a hierarchy action | See the table in `use-cases/account-hierarchies.md` |
 
 ### Personal LinkedIn profiles
 
@@ -50,15 +55,46 @@ Whatever finds it, check it. The name must match, and the profile must show the 
 
 ### Tech stack
 
-Ask what decision the answer supports.
+Ask what decision the answer supports. Then choose the kind of source:
 
-- **"Do they use this specific tool?"** Use a tech data provider that lets you search for that tool. Confirm with a job post or the company site.
-- **"What is on their website?"** Use a website tech lookup. It sees marketing and analytics tools. It does not see back-office tools such as a CRM, a finance system or a data warehouse.
-- **"What do small or local businesses use?"** Claygent on their site, booking page and footer. Providers have little data on them.
+| Question | Source | It sees |
+|---|---|---|
+| "Do they use this product?" | HG Insights, `hg-insights-get-company-tech-stack-v3` | Products inside the company too, such as finance and HR systems |
+| "What is on their website?" | BuiltWith, `lookup-technology-stack-new`. Also `enrich-crm-enrich-website-tech-stack` | Only what a web page loads |
+| "What do they mention?" | PredictLeads, `predict-leads-get-tech-stack-for-company-v3` | Website, DNS **and** job posts, mixed together |
+| "What does this local business use?" | Claygent on their site and booking page, or OpenMart, `openmart-find-smb-tech-stack` | Booking, orders, payments |
 
-Some tech providers charge for each tool they return. **Set a limit before the first run**, or one large company can use the budget for the whole list.
+> **Clay D1.** A website scan can miss tools that do not run on the website, such as a CRM, a finance system or a data warehouse. It finds some of them at some companies. A blank says nothing. **Do:** save "not known", never "does not use". *(seen in builds)*
+>
+> **Clay D2.** A `filter` on BuiltWith matches parts of words, in names **and** in descriptions. "NCR" found a cloud storage tool, because its description has the word "increase". "SAP" found GSAP. `exactTechnologyMatch` then returned nothing at all. **Do:** read `Name` and `Parent` in each result, and test the whole word in a formula. Never test only if there is a result: `matchesFound` is a group for each filter word, not a list. *(tested, 2026-12-22)*
+>
+> **Clay D3.** In HG Insights, `product_names` and `vendor_names` match any part of a name. "xPression" returned a Microsoft product, "Data Analysis Expressions". **Do:** use a distinctive product name, and check `installs[].vendor_name`. *(tested, 2026-12-22)*
+>
+> **Clay D4.** HG Insights charges for each record that it returns, up to 100. One large company can cost more than the rest of the table. **Do:** set `limit` to 5 or less, and name the products. Run 5 rows, and read the real charge. *(schema, 2026-12-22)*
+>
+> **Clay D5.** One call for several categories fills up with the largest category. The others look empty. **Do:** make one call for each category with `product_category_names` and a `limit` of 1 or 2. *(seen in builds)*
+>
+> **Clay D6.** In PredictLeads, `technologiesFound` includes tools that only a job post mentions. **Do:** never make it a yes or no field. Ask for a second source, and check `last_seen_at`. *(tested, 2026-12-22)*
+>
+> **Clay D7.** BuiltWith also returns tools that the site removed years ago. **Do:** turn on `showAdditionalFields`, and accept a tool only if `LastDetected` is recent. Or use `dateFilter`. *(tested, 2026-12-22)*
 
-A job post that asks for experience with a tool shows that they hire for it. It does not prove that they use it today. Old detections are common, so keep the last seen date.
+### Jobs
+
+> **Clay D8.** In `cpj-find-lists-of-jobs`, title words **and** description words must both match. One large company had 14 jobs with "SAP" in the description, and 0 with "SAP" in both fields. **Do:** fill one of the two. *(tested, 2026-12-22)*
+>
+> **Clay D9.** Description words match parts of words, and the legal text at the end. "xPression" finds "expression" in almost every US job post. **Do:** confirm each hit with a whole word test, such as `/\bexstream\b/i`. *(seen in builds)*
+>
+> **Clay D10.** The LinkedIn company page gives the most accurate match. A domain also works, but it failed in one build, and the failed run had a cost. **Do:** find the LinkedIn page first. In `max_num_days_since_posted`, write only a number. *(tested, 2026-12-22)*
+>
+> **Clay D11.** Claygent often sees no jobs on boards from Workday, Workable, ADP, Dayforce, iCIMS and Oracle, and answers "no jobs found". This happened for about 20 of 32 accounts in one test *(measured)*. **Do:** tell it not to open the board. Ask for Google searches such as `site:company.wd5.myworkdayjobs.com "Tool A"`, and make it return each search that it ran. *(seen in builds)*
+
+### Funding, growth and intent
+
+> **Clay D12.** The latest "funding" can be a grant, a sale of old shares with an amount of 0, or shares sold after an IPO. **Do:** keep a list of the round types that you accept. Test `lastFundingType`, `lastFundingAmountUsd` above 0, and `latestFundingDate`. *(tested, 2026-12-22)*
+>
+> **Clay D13.** Growth over 12 months can be more than 100,000% when the company was very small a year ago. **Do:** use the 6 month field, and require a smallest headcount in `employee_count_12_months_ago`, such as 20. *(seen in builds)*
+>
+> **Clay D14.** In a workflow, Bombora refuses a relative date such as "90 days ago", although the help text permits it. Intentsify did the same in a build. TrustRadius (`trustradius-enrich-company`) sends activity on **other** vendors' products also, and it charges for each record. **Do:** send a date as `YYYY-MM-DD`, and set `limit`. For TrustRadius, give points only when the activity names a product or a rival that you sell against. *(tested, 2026-12-22)*
 
 ## How to build a waterfall
 
@@ -79,8 +115,9 @@ Start with three or four providers. Add one only if a test shows that it finds v
 - To read text that is already in the row. Use an AI step with no web access.
 - To repeat a lookup that a provider does in one cheap call.
 
-## Name a provider only after you check it
+## Before you put a provider in a plan
 
-Before you name a provider, search the workspace catalog with the `workflows-discover-actions` skill. Providers, prices and connected accounts are different in each workspace. If the user already pays for a provider, use their own account for it.
-
-Not sure which is better? Run both on the same 100 to 200 random rows. Compare the number of correct answers and the cost per correct answer. Your own data is better evidence than any default here. Then save the result as a playbook rule.
+1. Search the workspace catalog with the `workflows-discover-actions` skill. Providers, prices and connected accounts are different in each workspace.
+2. Read the schema of the action. Use its real input and output names in the plan.
+3. If the user already pays for a provider, use their account.
+4. Do not say that one provider is better than another. If the user must choose, run both on the same 100 to 200 random rows, and compare the cost of each **correct** answer. Save the result as a playbook rule.

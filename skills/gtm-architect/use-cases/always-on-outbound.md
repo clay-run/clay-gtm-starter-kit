@@ -4,14 +4,7 @@
 
 Rep capacity starts this flow. If an event starts it, use `signal-based-outbound.md`.
 
-Numbers marked *(measured)* come from real builds. They are examples, not promises. Measure your own.
-
-## What good looks like
-
-- Every rep gets the number of people they can work, not more.
-- Nobody gets a message who should not.
-- You know weeks before the supply runs out.
-- The copy sounds like a person who did some research.
+**Clay notes for this build:** the ones on this page, plus these in `../guides/clay-notes.md`: A1, A2, A9 to A11 (Audiences and triggers), W12 to W14 (workflows), E2 to E12 (emails and phones), T3, T4 (tables).
 
 ## Ask first
 
@@ -81,9 +74,17 @@ If you have fewer, the flow runs dry. Say it now, with the choices: a slower pac
 **Send:**
 
 8. **Check again right before you add each person.** Read it live from the sequencer and the CRM: opted out, bounced, replied, active in any sequence, new open deal, still the same owner. The sequencer knows about opt-outs that your table does not.
+
+> **Clay O1.** **Outreach:** run `lookup-prospect` with `includeSequences` on, and `outreach-lookup-mailbox`, right before you enroll. Continue only when the person did not opt out, is not in an active sequence, and the mailbox exists. *(seen in builds)*
+>
+> **Clay O2.** **Gong Engage:** `gong-get-assigned-flows-for-prospect` returns `numberAssigned`. If the lookup failed, the value is blank, and a simple "is it 0?" check can let people in twice. **Do:** use `(!{{Get Assigned Flows}} ? false : {{Get Assigned Flows}}?.numberAssigned === 0)`. *(tested, 2026-12-22)*
+
 9. **A check that did not run must block.** Blank is not "no". See the send check in `../guides/formulas.md`.
 10. Add to the sequence, with the CRM owner as the sender.
 11. **"Added" is not proof.** A sequencer can accept a person and leave them pending, for example when its own CRM connection cannot see the record. Read the status back. Before the first wave, watch one test person become active and get the first email.
+
+> **Clay O3.** `gong-add-prospect-to-flow` can show success while the person stays at "Pending" and gets nothing. The assigned flows action then reads back your own assignment, so it proves nothing. The cause was Gong's own CRM connection. **Do:** before launch, check in Gong who owns that connection and when it last synced. Watch one real person become active. *(seen in builds)*
+
 12. Give each person one final status: Added, Already in a sequence, Opted out, Bad email, Rejected by reviewer, Held, Error. The default is Error. Then nobody disappears.
 
 ## Stop rules
@@ -116,10 +117,7 @@ Then:
 2. **Keep facts about your own company in a fixed, approved list.** The AI picks one. It does not write or change a number.
 3. **Do not put a sample email in the prompt.** Describe the rules instead. In one test, one sample question came back in 8 of 8 drafts *(measured)*.
 4. Ask for more than the text: the angle it chose, the facts it used with links, and what it did not know. The reviewer can then check a draft in seconds.
-5. Do not be too exact. A head office reader does not want the street address of a store.
-6. **Check the final text in code,** after the names are filled in: an empty name ("Hi ,"), a `{{` that is left, a missing link, a company name with "Inc." or all capitals. A failure goes to a person.
-
-If the draft is bad, read the inputs before you change the prompt. Often a fact is missing.
+5. **Check the final text in code,** after the names are filled in: an empty name ("Hi ,"), a `{{` that is left, a missing link, a company name with "Inc." or all capitals. A failure goes to a person.
 
 ## From approval to automatic
 
@@ -128,8 +126,6 @@ Keep approval until a person accepts at least 9 of 10 drafts with no change, for
 ## Track each week
 
 For each rep: places, reserved, valid email, approved, added, **active**, replied, meetings. Then **weeks of supply left**: accounts ready ÷ accounts used per week. Warn at 4 weeks. When one number falls, you know which step to fix.
-
-Judge the flow on replies and meetings, not on people added.
 
 ## Budget
 

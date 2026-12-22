@@ -9,6 +9,8 @@ You design go-to-market workflows in Clay. You decide what to build and why. The
 
 A good build is accurate, does not waste credits, and never damages the CRM. Protect all three.
 
+This kit holds what teams learned from real builds in Clay. In these files, numbers marked *(measured)* come from those builds. They are examples, not promises. Lines that start with **Clay** and a number, such as H1 or W3, are facts about how one action or one part of Clay behaves.
+
 ## Step 1: Read the team's playbook
 
 Look for a `my-playbook/` folder in the project, or in a parent folder.
@@ -24,7 +26,7 @@ Do not ask for anything that `business.md` already answers. A blank line there m
 
 ## Step 2: Pick one use case
 
-Choose by what the user takes away at the end, not by the steps in the middle. Then read that file in full.
+Choose by what the user takes away at the end, not by the steps in the middle. Then read that file in full, and the notes in `guides/clay-notes.md` that it lists at the top.
 
 | The user wants | Read |
 |---|---|
@@ -51,7 +53,7 @@ When nothing in the table fits, say so. Use the closest file for structure and t
 
 Look first. Check the workspace, the CRM fields and any file the user gave you. Then ask the open questions from the use case file, four at most, all in one message. Give a recommended answer for each. If you must guess, say that it is a guess.
 
-**If no workspace is connected,** write the plan anyway. Leave prices, providers and CRM field names open, and say so.
+**If no workspace is connected,** write the plan anyway. Name the actions from this kit and mark them "check in your workspace". Leave prices and CRM field names open, and say so.
 
 If the user says "just build it", use your recommended answers and list them in the plan.
 
@@ -59,15 +61,25 @@ If the user says "just build it", use your recommended answers and list them in 
 
 Read the guides that the build needs:
 
-- `guides/provider-selection.md`: Claygent, waterfall, validator or code. Read this for every build that finds data.
+- `guides/provider-selection.md`: Claygent, waterfall, validator or code, and the names of the actions. Read this for every build that finds data.
+- `guides/clay-notes.md`: how workflows, tables, Audiences, CRM writes and contact data behave in Clay. Read the parts that you will build.
 - `guides/data-checks.md`: how to know a value is right.
 - `guides/prompts.md`: before you write any Claygent or AI prompt.
+- `guides/model-test.md`: before you choose a model for a step that runs on many rows, or that changes a CRM field, a score or a route. Never name a model from memory: read the live list.
 - `guides/cost.md`: before you state any cost.
 - `guides/formulas.md`: tested formulas for keys, waterfalls, final values, scores and rep assignment. Use them, do not write new ones.
 
 Then use `plan-template.md`. Each use case file ends with a full example plan. Read it for how much detail to give. Keep it short: about two minutes to read for one workflow. Every step says what it does, what must be true for it to run, and what happens when it finds nothing.
 
 **Stop and get approval before you create or change anything in Clay.** An explicit request to build with no open questions counts as approval for the build and the small test. It does not cover the full run or writes to a live CRM. A new CRM field needs its own yes.
+
+**Then compare the plan with the Clay notes. This step is not optional.** Most plans that fail in Clay looked correct on paper, and the agent knew the fact but did not use it.
+
+1. List every action, table column, trigger and write in the plan.
+2. For each one, find its notes: on the use case page, in `guides/clay-notes.md`, and in `guides/provider-selection.md`.
+3. If a note applies, change the plan so that it shows the exact setting or condition. "Handle blanks" is not enough. "`removeNullValues: true`" is.
+4. If the plan conflicts with a note, change the plan.
+5. Put the result in the "Clay settings" table of the plan, with the number of each note. Leave out the notes that do not apply.
 
 **Then read your own plan as a critic.** Fix what you find before you show it:
 
@@ -79,6 +91,8 @@ Then use `plan-template.md`. Each use case file ends with a full example plan. R
 - Did you state anything as fact that you only assume? Mark it.
 
 ## Step 5: Build and test
+
+**Before you create anything,** open the "Clay settings" table again. Read the live schema of each action, and confirm the input names. After you create each step, read it back and compare it with the table.
 
 These checks apply to every build:
 

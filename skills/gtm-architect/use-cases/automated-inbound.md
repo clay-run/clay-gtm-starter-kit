@@ -2,14 +2,7 @@
 
 **The result:** each new lead is identified, qualified and sent to the right person within minutes, and no lead disappears.
 
-Numbers marked *(measured)* come from real builds. They are examples, not promises. Measure your own.
-
-## What good looks like
-
-- Good leads get a reply or a booking link while they still care.
-- Every lead has one final status, a reason, and an owner or a named queue.
-- You do not pay to research students, spam or customers.
-- No duplicate leads or contacts in the CRM.
+**Clay notes for this build:** the ones on this page, plus these in `../guides/clay-notes.md`: W1, W2, W10 to W15 (workflows), C1 to C6 (CRM writes), E1, E2, E8, E9 (emails and phones), A1, A2, A5 (Audiences), T8, T9 if you use a webhook table.
 
 ## Ask first
 
@@ -33,13 +26,7 @@ A workflow that starts from a webhook does not always start at once. The start a
 2. **Put the timer outside Clay.** If the queue still owns the lead at about half of the limit, a CRM rule assigns it from the form fields. If Clay is slow or down, the lead still gets a person. Take rejected leads out of the queue, so this rule does not assign them.
 3. Clay can correct the owner later, for a short time, and only if the rep has not started work.
 
-## Fix the form first
-
-The cheapest data is a good question. A lookup from a personal email often fails, and a form field does not.
-
-- Ask for country, state where it matters, and company size in the same bands that your routing uses.
-- If the email is personal, ask for the company website. Do not block the person.
-- Send a unique submission ID and the submit time.
+**Fix the form first.** Ask for country and company size in the same bands that your routing uses. Send a unique submission ID and the submit time. If the email is personal, ask for the website.
 
 ## Two paths, one set of rules
 
@@ -59,6 +46,8 @@ Save the raw lead before anything else. Make a key from the clean email, the for
 - Clean the email, names and country. Remove titles and hidden characters from names.
 - Set the email type with an action that classifies it, not with your own list of free domains. A list goes out of date.
 - Label the address: `valid` `personal` `education` `catch-all` `shared inbox` `invalid` `none`.
+- Use `extract-email-components` for the type. It still returns `gmail.com` as the domain, so read E1.
+
 - **A personal or education domain never becomes the company.**
 - Find spam, students and competitors.
 - For high volume, give a score from the form fields only. Low scores stop before any paid step. **Exempt demo requests:** a director with a personal email looks bad on form fields.
@@ -106,11 +95,13 @@ Each input to this rule must come from a named step. List them next to the code.
 - Check that the owner is still active. Keep the rep list in a table, not in code.
 - Test round robin with one region. Some built-in versions rotate through the whole team and ignore the filter. A pick from a hash of the email always gives the same person the same rep. See `../guides/formulas.md`.
 
+> **Clay I1.** `distribute-leads-weighted-round-robin-from-table-view` can ignore its column filter and rotate through every rep in the view. It takes 30 reps at most. **Do:** make one view for each region, with only that region's reps. Or use the formula. Send 10 test leads for one region, and check each owner. *(seen in builds)*
+
 ### 7. Act
 1. **Claim, then alert.** First write "alert sent" for this lead or company, and only if it is not there yet. Then alert. Two people from one company can arrive in the same second, and the rep should get one message. If the alert fails, remove the claim.
    Tell the rep who it is, the company in one line, why it qualified, what they asked for and any history.
 2. **Write to the CRM.** Use the submission ID as a unique key, so a retry cannot create a second record. Search again just before a create. Create only when both searches worked and both were empty. Keep Lead ID and Contact ID in separate fields.
-3. **Turn off assignment rules** on the update, or the CRM can replace the owner that you just set.
+3. **Turn off assignment rules** on the update (C1), or the CRM can replace the owner that you just set.
 4. Ignore blank values, and use exact picklist values. One bad value can reject the whole update.
 5. Do not create records for spam. For a demo request from a person you cannot confirm, create the lead with the company as plain text. Do not link an account.
 
@@ -131,9 +122,11 @@ Each lead gets a status, a reason, an owner and the rule that decided. Set the d
 
 ## Keep it alive
 
+> **Clay I2.** By default, a failed step stops the workflow run (W12), and an address at a school or a government office can stop the managed profile function (E8). In one build, 26 leads stopped there before the guard, and none after *(measured)*. **Do:** set the owner and send the alert **before** the first step that can fail. *(seen in builds)*
+
 - **A provider error can stop the whole run, and the lead with it.** Clean inputs before paid steps. Look for leads that were received and have no final status, more often than your promised time. Run them again once, then send them to the queue.
 - **Publish after every edit.** Live leads use the published version, but manual tests can use your draft. Send one test lead through the real form after each change.
-- **When two paths join again,** test each one to the end. A step that waits for a path that did not run can wait forever.
+- **When two paths join again,** use W10, and test each path to the end.
 - **A large batch job can stop live inbound.** Actions are a separate budget from data credits. Check both before you run a backfill in the same workspace.
 
 ## Budget
@@ -146,11 +139,9 @@ Average cost per lead = (fast leads × one lookup + slow leads × slow path) ÷ 
 rows allowed at each paid step = its share of the budget ÷ the highest price of one row
 ```
 
-- Rank leads with free data first: email type, what they did in the product, seniority if the form asks. Only the top ones, up to that number, reach a paid step. The rest wait and can qualify later.
+- Rank leads with free data first. Only the top ones, up to that number, reach a paid step.
 - Use the highest price, because a miss tries every provider.
-- Decide where the counter lives, and which step reads it. A plan that says "we stop at the limit" and has no counter has no limit.
-- Check the limit against a normal week. If a normal week reaches it, the numbers are wrong.
-- Use only data that exists at that step. A job title is not free if the form does not ask for it.
+- Decide where the counter lives, and which step reads it. A limit with no counter is not a limit.
 
 ## Test
 

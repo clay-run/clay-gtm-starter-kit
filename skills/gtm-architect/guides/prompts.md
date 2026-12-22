@@ -45,14 +45,14 @@ One full answer. One answer where nothing was found.
 
 The example where nothing was found is important. It shows the model that empty is allowed.
 
-**In a workflow, give "nothing found" its own word.** A Claygent that finds nothing can fail the step and stop the run, even when you allow an empty answer. Ask for `NOT_FOUND`, say that it is a good answer, and turn it into a blank in the next code step.
+**In a workflow, give "nothing found" its own word.** A blank does not tell you if the agent found nothing or if the step did not run. Ask for `NOT_FOUND`, say that it is a good answer, and turn it into a blank with the status "not found" in the next code step.
 
 ## Test it
 
 1. Run 5 to 10 real rows. Include a hard one and one where the right answer is empty.
 2. Open the sources and read them. Do not judge by fill rate.
 3. Fix the most common mistake only. Run the same rows again.
-4. Start with a small model. Move up only if accuracy is not good enough. Compare the measured cost, because a small model that takes more steps can cost more.
+4. Start with a small model. Move up only if accuracy is not good enough. For a step that runs on many rows or changes a CRM field, compare prompts and models with `model-test.md`.
 
 ## When a prompt gives bad answers
 

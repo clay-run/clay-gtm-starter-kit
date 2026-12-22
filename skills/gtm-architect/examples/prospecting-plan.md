@@ -46,6 +46,19 @@ People from steps 6 and 7 get a label, such as "closest owner: Operations Manage
 
 **Prompt for step 7 (main part):** "Find who is responsible for truck maintenance at {{company}} ({{domain}}). Check the team, about, contact and news pages first, then search. For each person return name, title, page link and the words that show the role. Copy a contact detail only if the page prints it. Do not guess an email. If you find nobody, return NOT_FOUND."
 
+## Clay settings
+
+| Step | Action or part of Clay | Setting or condition | Note |
+|---|---|---|---|
+| 4 | `cpj-find-lists-of-people-v2` | `company_identifier_type: company_domain`, `identifiers_only: true`. At 500 results, split by level | P3, P4 |
+| 4 | Same action | Save the list once. Steps 5 to 9 read the saved list, and never run the search again | P5 |
+| 6 | Same action, parent domain | No country filter | P8 |
+| 6, 7 | Conditions | Count with `?.people?.length`, not with the text in the cell | P6 |
+| 7 | Claygent | `NOT_FOUND` is a successful answer | W1 |
+| 11 | Finders | Only with a clean first **and** last name. Titles removed | E2 |
+| 11 | `enrichley-verify-email` | Accept `ok` and `catch_all_validated`. Keep `catch_all` apart | E4 |
+| 13 | `trestle-validate-number-v2` | Number with `+` and prefix, country empty, skip blanks | E9 |
+
 ## Cost
 
 | Line | Rows at most |

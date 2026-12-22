@@ -2,14 +2,7 @@
 
 **The result:** a score or tier that a person can explain, and an action that follows from it.
 
-Numbers marked *(measured)* come from real builds. They are examples, not promises. Measure your own.
-
-## What good looks like
-
-- The same record gets the same score each time, until its data changes.
-- A rep can read one line and see why.
-- You can tell "poor fit" from "we do not know".
-- Each tier turns something on or off: research, contacts, a sequence, a call.
+**Clay notes for this build:** the ones on this page, plus these in `../guides/clay-notes.md`: T1 to T4 (tables), A3, A8, A12 (Audiences), C1, C2 (CRM writes), W1, W2 (workflows). Also D1 to D14 in `../guides/provider-selection.md`.
 
 ## Ask first
 
@@ -20,12 +13,7 @@ Numbers marked *(measured)* come from real builds. They are examples, not promis
 
 ## Fit and timing are two scores
 
-**Fit:** are they the right company? **Timing:** is now a good moment? A great company with no activity and a poor company with lots of activity can have the same total. They need different actions.
-
-| | Timing is strong | Timing is weak |
-|---|---|---|
-| **Good fit** | Rep acts this week | Nurture, and watch for a change |
-| **Poor fit** | Do not chase | Nothing |
+Do not add them into one total. A great company with no activity and a poor company with a lot of activity can get the same number, and they need different actions.
 
 For people, score the role separately. Then use the account's fit as a limit, so that a perfect title at a bad company does not reach the top.
 
@@ -51,8 +39,12 @@ Start with four to six. **Use what you already own first:** product usage, past 
 **Write exact rules.** "Mid-market" is not a rule. For size, name the field too:
 
 - A count of online profiles and the size that the company reports can be far apart. One company had about 7,200 profiles and reported 501 to 1,000 staff *(measured)*.
+- In `cpj-enrich-company-v2`, the stated range is `size` and the profile count is `employee_count`.
+
 - Test the reported size range first. If the range crosses your limit, use the count, or send it to review.
 - Pay for a second source only when the value is blank or close to a limit.
+
+**Before you use a tech, jobs, funding, growth or intent provider as an input, read D1 to D14 in `../guides/provider-selection.md`.** Each one has given points for something that was not true.
 
 **Every signal that earns points needs a date, a link, and proof that it is this company.** In one build, a product name matched a normal word in the legal text of job posts, and two companies went to the top tier for nothing *(measured)*. Check two more traps:
 
@@ -103,6 +95,11 @@ Mark each input as required or optional. Keep **score** and **coverage** in sepa
 2. **Remove** customers, active deals and competitors, with a label.
 3. **Score on what you already know.** Buy missing inputs only for accounts that can still reach the next tier.
 4. **Calculate in code:** required inputs, exclusions, fit, timing, coverage, tier.
+
+> **Clay S1.** In a formula column, `A + B || C ? 2 : 0` reads as `(A + B || C) ? 2 : 0`, so a score of 8 becomes 2 with no error. A ratio with a blank input writes the text `NaN%`, which counts as filled. **Do:** put each `? :` in brackets. Wrap each input as `Number({{x}} || 0)`. Test one row that must get the highest score. *(tested, 2026-12-22)*
+>
+> **Clay S2.** The contacts table does not see a new tier until its lookup column runs again (T4). **Do:** write that run into the plan as a step. *(seen in builds)*
+
 5. **Set one status with a reason:** Excluded, Needs data, Pending, Review, Scored. While a step still runs, the tier is blank, not "no". In one build, 768 of 2,038 rows said "no" when they were only not finished *(measured)*.
 6. **Save** the score, tier, coverage, reason, scoring date and model version. Measure "recent" from the scoring date, not from today. If not, the score changes each day and nobody can repeat it.
 7. **Make the tier a run condition** on every later step that finds people or writes copy. This is the most common fault in scoring builds: the score is the last column, and the money is already spent. One build bought details for more than 5,000 contacts with no tier check *(measured)*.

@@ -2,16 +2,9 @@
 
 **The result:** each account is linked to the right parent, and reps know who owns the family.
 
-This is one of the hardest jobs in a CRM. A wrong link can move an open deal to another rep. Go slowly. When the evidence is weak, send the pair to a person.
+A wrong link can move an open deal to another rep. When the evidence is weak, send the pair to a person.
 
-Numbers marked *(measured)* come from real builds. They are examples, not promises. Measure your own.
-
-## What good looks like
-
-- Families that you know well come out right.
-- No investor or franchise brand joins unrelated companies.
-- No open deal changes owner by surprise.
-- The CRM is not full of new accounts that nobody can sell to.
+**Clay notes for this build:** the ones on this page, plus these in `../guides/clay-notes.md`: A3, A4 (Audiences), C1, C2, C5 (CRM writes), W1, W5, W11, W12 (workflows), T4, T5 (tables).
 
 ## Ask first
 
@@ -60,7 +53,32 @@ No CRM writes here.
 2. **Screen with a low cost Claygent.** Ask four things: is there a parent, a subsidiary, an investor owner, or a franchise? Also get the HQ country and the LinkedIn company page. Allow three answers: "yes", "no evidence found" and "failed". If all four are "no evidence found", stop. Most accounts end here. Retry a failed answer once.
 
    **"No parent" is only true if the right searches ran.** Subsidiary sites often do not name the owner, and this step ends the research for good. Require these four, and make the prompt return the list of searches: `"X" acquired by`, `"X" acquisition`, `"X" parent company`, and `site:linkedin.com/company "X"`. If one did not run, the answer is "failed".
-3. **Get the hierarchy** from a hierarchy enrichment. Use Claygent for what it misses and for recent acquisitions. No single source covers every company, so use two for the ones that matter.
+
+**The sources in Clay, and what each one gives you:**
+
+| Action | Gives you | Know this first |
+|---|---|---|
+| `cpj-enrich-company-hierarchies` (Clay) | All parents and subsidiaries, with domains and levels | It can answer for another company. See H1 |
+| `hg-insights-find-company-corporate-structure-v3` (HG Insights) | The full tree under the global headquarters | See H2 |
+| `kernel-enrich-company-parent-hierarchy` (Kernel) | Direct parent, top parent and top **operating** parent, each with a confidence | It needs a Kernel ID, so run `kernel-resolve-company-entity` first. See H3 |
+| `magellan-find-pe-ownership` (Magellan) | Parent **and** investor owner, in separate fields | It includes the parent, so do not also pay for `magellan-find-parent-company` |
+| `smarte-find-parent-companies` (SMARTe) | Direct and global parent, by name and country | No domain. See H5 |
+| `beauhurst-find-company-corporate-structure` (Beauhurst) | Legal parents in the UK and Germany, with register numbers | No domain. See H4 |
+| `definitive-healthcare-enrich-hospital-parent-network` (Definitive Healthcare) | The network that a hospital belongs to | Hospitals only |
+
+> **Clay H1.** A family can be the wrong family. One brand's domain matched an unofficial LinkedIn page that shows the same domain, and the answer was `no_data`. In one build of 665 accounts, 88 matched another domain, and most of those were alias domains *(measured)*. **Do:** compare the domain **and** the LinkedIn page in `resolved_input_company` with your input. If one is wrong, throw away the whole answer, and look up again with the LinkedIn page. In our test, that found the right family for 2 of 2 accounts *(measured)*. Keep a list of confirmed aliases. Read `result_status` also: `no_data` and `company_not_found` mean "not known", never "no parent". *(tested, 2026-12-22)*
+>
+> **Clay H2.** The HG Insights action stops the workflow run when the domain is only a public ending, such as `gov.uk` or `nl.ca`. Government accounts often have one of these as their website. **Do:** check for public endings before the step. Send those accounts to a search by name. *(seen in builds)*
+>
+> **Clay H3.** In Kernel, `top_parent` can be a fund, a holding company or a government. **Do:** use `record.top_operating_parent` for the CRM parent. Save `record.top_parent` in an "Owned by" field. Send each `LOW` confidence to a person: in one build, about half of those were wrong *(measured)*. The answer can take more than a minute, so do not put it in front of an urgent step. *(seen in builds)*
+>
+> **Clay H4.** For a company outside the UK and Germany, Beauhurst can return an unrelated UK company, not a blank. **Do:** run it only when the headquarters country is confirmed as one of the two. Then find the parent's domain in another step. *(tested, 2026-12-22)*
+>
+> **Clay H5.** SMARTe can name the account itself, its brand, or **one of its own subsidiaries** as the parent. It returns a name and no domain. **Do:** drop the answer when the two clean names are the same. Drop it also when the "parent" is in the account's own subsidiary list. Find the parent's domain by name and country. Then match the CRM on the domain, not on the name. *(tested, 2026-12-22)*
+>
+> **Clay H6.** Two kinds of action look like ownership and are not. Investor lists (`crunchbase-enrich-company-investors`, `dealroom-get-company-investors`) include small investors, and donors for nonprofits. Acquisition lists (`crunchbase-enrich-company-acquisitions`, `aviato-find-company-acquisitions`, `cb-insights-company-acquisitions`) show what the company **bought**, never who bought it. **Do:** use them only to find possible subsidiaries. Never write them to a parent field. For investor ownership, `magellan-find-pe-ownership` gives a `deal_type`: accept only `control`, never `minority`. *(tested, 2026-12-22)*
+
+3. **Get the hierarchy** from a hierarchy enrichment. Use Claygent for what it misses and for recent acquisitions. No single source covers every company, so use two for the accounts that matter. Choose by country, by industry, and by the field that you need.
 
    **Climb one level at a time.** When you find a parent, ask the same questions about that parent, until one has no parent. Research each parent once and use the result for the whole family. Stop at 6 levels and send it to review. Then look down from each top parent: compare its list of sites and old company names with your unmatched accounts. This finds the ones that still use the name from before they were bought.
 
@@ -95,6 +113,8 @@ Stop at the first rule that fits:
 6. Anything else → review
 
 **A redirect alone does not prove that two companies are one.** After an acquisition, the old site often redirects to the buyer while the company still operates as a subsidiary. Keep the two records apart, and label the subsidiary "dependent" until you know that it has its own buyers.
+
+> **Clay H7.** `get-page-redirect` shows where a domain goes, and it lists no credit price. A bought company can keep its own LinkedIn page after its site starts to redirect, so a check for "has its own page" calls it independent. **Do:** run it on the child **and** the parent, and compare the two roots. A slow site can hold the step for 100 seconds and then stop the run, so turn on the setting in W12 first. *(tested, 2026-12-22)*
 
 When two CRM records are the same company, pick the one to keep with the order in `crm-enrichment.md`. Link children to that one, and list the pair for a CRM admin. Next to it, list what a merge does **not** move, such as billing or custom objects.
 
@@ -142,6 +162,9 @@ In one build of about 4,700 accounts, 21% needed a person *(measured)*. Tell the
 
 - **Buy company data once for each different company.** If an account has no parent, then "account" and "top parent" are the same, and you pay twice.
 - **A number that you find by website is usually for the whole group.** Save the name of the company that the headcount or revenue describes. Do not add group totals up the family, because you count the same people twice.
+
+  In one build, 654 of 665 accounts got a revenue number, and each number belonged to the company that owns the domain *(measured)*. For a unit on a shared domain, write it to "Parent revenue" and leave the unit's own revenue blank.
+
 - Decide with the sales leader what the link is for: a rep view, a rule for ownership, or a total. A link that nobody uses is only risk.
 
 ## Keep it current
@@ -150,31 +173,11 @@ In one build of about 4,700 accounts, 21% needed a person *(measured)*. Tell the
 - Watch for acquisitions with a signal, then research that family again. Read two things from the source: **who bought whom**, and if the deal is announced, closed or cancelled. Change a link only when it is closed.
 - Add a "do not change" checkbox for accounts that a person fixed by hand. Every run skips them. A new field needs your CRM admin's approval.
 
-## Mistakes to avoid
-
-- You write to the CRM while research is still running. Two runs create the same parent twice.
-- You use the domain alone as the key. Two country units that share a site become one.
-- You treat a redirect as proof of a merge, and a live subsidiary disappears.
-- A family looks very large. Check it. An investor or a shared domain is usually the cause.
-- You never check the accounts that the screen stopped. Read 20 of them by hand.
-- You create an account for each company that research finds.
-- You check for an open deal on the child, but not on the two parents.
+**Before you finish:** read 20 of the accounts that the screen stopped. If a family looks very large, an investor or a shared domain is usually the cause.
 
 ## Budget
 
 The screen runs on every account, so its price decides the cost. The hierarchy enrichment runs only on accounts that pass it. A second source runs only on named accounts and conflicts. Give each line a number of accounts and a highest price. Add the hours for review: number of pairs × 2 or 3 minutes.
-
-## Small example
-
-> "Reps keep fighting over accounts that turn out to be the same company."
-
-Fictional family: Alder Foods owns Birch Bakeries. Birch owns Clover Snacks. A fund owns 70% of Alder.
-
-- The fund is an investor, so Alder is the top parent, even at 70%.
-- **Pairs:** Clover → Birch, Birch → Alder.
-- Clover's old site redirects to Birch, but Clover has its own LinkedIn page. They stay separate.
-- Birch has an open deal and a different owner, so Birch → Alder goes to approval. Clover → Birch is linked.
-- **Test on:** 5 families you know well. Include an investor, a shared domain, a redirect after an acquisition, a franchise location, and an account with no parent.
 
 ## Full example
 

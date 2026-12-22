@@ -62,6 +62,14 @@ You can also just ask: *"Should I use Claygent or a waterfall to find company re
 
 Not sure where to start? Start with CRM enrichment. Most of the others work better on clean data.
 
+## Choose the best model for your prompt
+
+Models change often. The kit does not tell you which one is best. It tests two or three models and prompts on your own rows, and shows right answers, wrong answers and credits side by side. Ask for it:
+
+> Which model should I use for this prompt? Test it on these 10 companies.
+
+It shows the estimated credits first, and waits for your OK.
+
 ## How it learns
 
 ```

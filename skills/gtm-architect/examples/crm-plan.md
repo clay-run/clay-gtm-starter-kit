@@ -44,6 +44,17 @@ Nothing is merged by the workflow.
 | 9 | Update the account | By record ID. Ignore blanks, assignment rules off | At least one real value, and the domain passed step 2 or 3 | `Write failed`, with the error |
 | 10 | Write the "last enriched" date | Separate update | The CRM confirmed step 9 | |
 
+## Clay settings
+
+| Step | Action or part of Clay | Setting or condition | Note |
+|---|---|---|---|
+| 1.1 | CRM connection | Read `IsSandbox` or the portal name first | W15 |
+| 1.3 | Lookups | Never with a blank key | C5, T5 |
+| 2.5 | `cpj-enrich-company-v2` | Headcount group from `size`. `employee_count` in its own field, labelled "profile count" | R2 |
+| 2.5 | Table column | HQ state is an optional input, so rows outside the US still run | T1 |
+| 2.9 | CRM update | "Ignore blanks" switch on, with the name for this CRM. Assignment rules off | C1, C2 |
+| 2.10 | CRM update | A second, separate step for the date | C3 |
+
 ## Fields
 
 | Field | Source | How it is checked | Written to |

@@ -60,6 +60,17 @@ Tier is the run condition for each later contact or copy step.
 
 **The rep sees:** `Tier 1 · fit 88 · timing 50` and "8 sites, retail, new operations leader 2026-02-11 (link). Missing: shifts. Scored on 3 of 4 inputs." Score and coverage are separate fields.
 
+## Clay settings
+
+| Step | Action or part of Clay | Setting or condition | Note |
+|---|---|---|---|
+| 3 | `cpj-enrich-company-v2` | Points from `size`, not from `employee_count` | R2 |
+| 5 | Claygent | Evidence about their own sites only. `NOT_FOUND` is a successful answer | W1 |
+| 6 | `cpj-find-lists-of-jobs` | LinkedIn company page as input. Words in the title **or** the description. `max_num_days_since_posted: 60` | D8, D10 |
+| 6 | `predict-leads-get-events-for-company-v3` | `location_data` in the target country, `effective_date` in the window | G5 |
+| 7 | Formula | Each `? :` in brackets. One test row that must reach the maximum | S1 |
+| After 8 | Contacts table | Run the tier lookup again on all rows | T4, S2 |
+
 ## Cost
 
 | Line | Rows at most |

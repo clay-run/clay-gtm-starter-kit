@@ -62,6 +62,18 @@ I will also do this math for each rep, because the 1,400 are probably not divide
 
 **Copy rules in the prompt:** "Use only the facts below. If a fact is blank, leave out that sentence and make the email shorter. Choose one line from the approved list about our product, and do not change it. Return subject, body, facts used with links, and what you did not know." There is no sample email in the prompt.
 
+## Clay settings
+
+| Step | Action or part of Clay | Setting or condition | Note |
+|---|---|---|---|
+| 1.2 | Salesforce | `IsSandbox` checked. Lookup by account ID, never blank | W15, C5 |
+| 2 | Segment trigger | Wait 10 minutes before you start anything by hand | A9, A10 |
+| 2.5 | Person enrichment | "Left" needs an `end_date` | R3 |
+| 2.6 | Validator | `ok` and `catch_all_validated` only | E4 |
+| 2.10 | Sequencer check | For Outreach: `lookup-prospect` with `includeSequences`, and `outreach-lookup-mailbox`. For Gong: blank `numberAssigned` means Held | O1, O2 |
+| 2.11 | Add step | If Clay says that it "lost track", read the sequencer before a retry | W13 |
+| 2.12 | Sequencer | Watch one real person become active before the first wave | O3 |
+
 ## Cost each week, for choice A
 
 | Line | Rows at most |

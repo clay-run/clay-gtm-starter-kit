@@ -4,14 +4,7 @@
 
 The comparison with what you already know is what makes this different from a list. This build only **adds** companies. To fill blanks on the ones you have, use `crm-enrichment.md`.
 
-Numbers marked *(measured)* come from real builds. They are examples, not promises. Measure your own.
-
-## What good looks like
-
-- Companies you know should be there are there.
-- A sample checked by hand fits.
-- No duplicates in the CRM.
-- Every company has one status and a reason. "Not checked yet" never looks like "no".
+**Clay notes for this build:** the ones on this page, plus these in `../guides/clay-notes.md`: A1 to A5, A12 (Audiences), T2, T5, T6, T8, T9 (tables), W5, W7, W17 (workflows). For local businesses with people: P1 and P2 in `prospecting-lists.md`.
 
 ## Ask first
 
@@ -32,6 +25,12 @@ Decide this yourself. The wrong source is the one mistake that later steps canno
 | A license, where one entry is a working business | The public register, then find each website | Shortened names and blank status fields |
 | A register of legal entities | Maps first. Use the register for the owner and as a coverage check | Home addresses that look like businesses |
 | One directory or association | Its data feed or listing pages, before you scrape the page itself | The layout changes |
+
+**Names of the sources in Clay:** company search (`clay searches`), Google Maps (`google-review-source-v4`), OpenMart for local businesses (`openmart-find-local-businesses-source-grouped`), Store Leads for online shops (`storeleads-source-v2`), HG Insights for "uses this product" (`hg-insights-companies-by-tech-stack-source-v3`), Definitive Healthcare for hospitals (`definitive-healthcare-find-hospitals-source`), and Pubrio for Asia Pacific (`pubrio-find-companies-source`).
+
+> **Clay M1.** OpenMart lists the Americas, some countries in Europe, Australia and New Zealand. **Do:** run 5 rows in the target city before you choose it. For a country that it does not cover, use Google Maps with search words in the local language. *(schema, 2026-12-22)*
+>
+> **Clay M2.** A public register often holds legal or mail addresses. In one country's register of dentists, about 30% of the entries had no practice at the address, mostly because the dentist's company is at home *(measured)*. **Do:** build the list from maps. Join the register by postcode and street number, for the legal owner. *(seen in builds)*
 
 Use two sources when one is known to be weak. Compare their counts for each area, and spend the second search where the gap is largest.
 
@@ -67,6 +66,8 @@ Use the table above. State the exact field behind each size rule. The size band 
 ### 2. Test each filter for blanks
 List the values and the fill rate before you trust a filter. A blank can mean "normal". One status filter kept 76 of about 2,000 good businesses, because active ones had an empty status *(measured)*. Funding filters drop every company with no funding data, so allow the blank and check it later.
 
+> **Clay M3.** Clay's company search has no funding filter: no round, date or amount. **Do:** search on size, industry, age and growth. Then buy the round and date with `enrich-crm-enrich-company-latest-funding`, only for the companies that pass. *(schema, 2026-12-22)*
+
 ### 3. Slice, count, then pull
 - Split by region, industry or size, and count each slice first.
 - Exclude known companies in the search itself. If the CRM records are in Clay Audiences, this line goes in the search query:
@@ -76,8 +77,19 @@ List the values and the fill rate before you trust a filter. A blank can mean "n
 - **Map searches:** enter the city with its state, and check which place the tool found. A radius crosses borders, so filter the returned addresses against your own list of postcodes.
 - **Dense areas hit a limit** and still look complete. Use many small circles, add a text search for each postcode, and page until nothing new comes back.
 
+> **Clay M4.** In OpenMart, a place name alone can become the whole state. "Brooklyn, " became New York State, and about a third of that list was in the wrong area *(measured)*. **Do:** write `Brooklyn, NY`, or use postcodes. Then read the place that the run used. *(seen in builds)*
+>
+> **Clay M5.** OpenMart returns one record for each location. The `brand_id` joins the locations of a brand. In one list, 103 rows were 62 companies *(measured)*. **Do:** remove duplicates on `brand_id`, then on the domain, before any paid step. *(seen in builds)*
+>
+> **Clay M6.** If you scrape Google local results: a page has about 9 businesses, and one search ends at about 60 to 100, for any number of pages *(measured, 3,240 pages)*. **Do:** ask for about five pages, then search more postcodes. For Germany, use `google.com` with `udm=1&hl=de&gl=de` and a US proxy, because `google.de` failed. *(seen in builds)*
+>
+> **Clay M7.** A scraper such as ZenRows returns one list for each field, not one record for each business. If one business has no rating, every later rating moves to the wrong business. **Do:** compare the lengths of the lists before you join them. Hold the page if they are different, or if there are no names. *(seen in builds)*
+
 ### 4. Clean and collapse
-- Reduce each domain to its root. A social page, a booking page or a site builder address is not the company's domain. If you enrich it, you get the headcount and the executives of the platform.
+- Reduce each domain to its root. A social page, a booking page or a site builder address is not the company's domain. If you enrich it, you get the executives of the platform.
+
+> **Clay M8.** The website button on a Google local page is a `/goto?url=` link, not the website. **Do:** pass it to `get-page-redirect`, read `redirectLink`, and then run `normalize-url`. You do not need a paid domain search for these. *(seen in builds)*
+
 - If most of the market has real websites, blank these and look for the real one. If many have none, keep the link, label it "social page" or "booking page", and block every step that uses a domain.
 - Collapse duplicates on place ID, phone or street address. Do not merge on a phone number that more than about six listings share. It is probably a switchboard.
 - Report both numbers, listings and companies.
@@ -90,6 +102,8 @@ List the values and the fill rate before you trust a filter. A blank can mean "n
 A match on a strong key with the same country is a known company: record it and stop. A name match with only a city goes to the review table. A different country or LinkedIn page is probably a subsidiary: review.
 
 If many CRM records have only a name and a phone number, the phone is your best key. Clean both sides to digits with the country code first.
+
+> **Clay M9.** Some registers cut names at a fixed length. One licence file stops at 34 characters, so no long name ever matches the CRM. A key of 24 characters matched 413 companies where the full name matched none *(measured)*. **Do:** find the longest name in the file. Clean both sides, cut both a few characters below that length, and match with "equals". *(tested, 2026-12-22)*
 
 ### 6. Prove the identity
 Do this before the first paid research step. One wrong identity makes every later field wrong, including the contacts.

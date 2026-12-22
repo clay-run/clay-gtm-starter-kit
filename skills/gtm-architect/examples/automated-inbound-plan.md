@@ -47,6 +47,19 @@ None yet.
 
 **Fallback in the CRM:** if the queue still owns a new lead after 5 minutes, a CRM rule assigns it from the form's country and size. It works even if Clay is down. Every 15 minutes, find leads with no final status and run them again once.
 
+## Clay settings
+
+| Step | Action or part of Clay | Setting or condition | Note |
+|---|---|---|---|
+| 1 | Webhook | Publish first. Judge a test by its run, not by `success: true` | W14 |
+| 2 | `extract-email-components` | Company domain is blank when `isLikelyPersonalEmail` is true | E1 |
+| 7 before 10 | Order of steps | The lead exists before the first step that can fail | W12, I2 |
+| 9 | `lookup-in-audiences` | On `normalized_domain`, lower case, with `limit` set | A1, A2 |
+| 10 | Company enrichment | `.edu` and `.gov` go to the slow path first | E8 |
+| 12 | Rep choice | Hash of the email inside one region, not a filter on one view | I1 |
+| 14 | `update-object` | `disableAutoAssignmentRules: true`, `removeNullValues: true` | C1, C2 |
+| Join | Paths that meet at step 15 | A default for each value from a path that did not run. Save which path ran | W10 |
+
 ## Fields
 
 | Field | Source | How it is checked | Written to |

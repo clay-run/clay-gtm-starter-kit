@@ -75,6 +75,17 @@ OUTPUT
 }
 ```
 
+## Clay settings
+
+| Step | Action or part of Clay | Setting or condition | Note |
+|---|---|---|---|
+| 2 | Company search | No funding filter exists. Do not plan one | M3 |
+| 4 | `get-page-redirect`, `normalize-url` | Before the first match | M8 |
+| 5 | Name match | Never with a blank key | T5 |
+| 9 | Claygent | `NOT_FOUND` is a successful answer. A conditional before it sends rows with no name or website to review | W1, W2 |
+| 11 | HubSpot search before the create | Set `limit`. As many results as the limit means "not checked" | C4 |
+| 11 | HubSpot create | Data in one step, run date and status in another | C3 |
+
 ## Fields
 
 | Field | Source | How it is checked | Written to |
