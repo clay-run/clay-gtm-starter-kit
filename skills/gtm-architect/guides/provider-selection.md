@@ -7,7 +7,7 @@ Do not start with a list of providers. Start with one question: **where does the
 | On a public web page | **Claygent** | What a company sells, its customers, pricing model, recent news, leadership, office locations |
 | In a private database | **Waterfall** | Work email, mobile number, headcount, revenue estimate, funding |
 | Already in the row, but messy | **AI step with no web access** | Sort a job title into a persona, summarize a call, normalize an industry |
-| It can be calculated | **Code or a formula** | Score, tier, routing, dates, duplicates |
+| It can be calculated | **Code** | Score, tier, routing, dates, duplicates |
 | It is a yes or no fact about a value | **Validator** | Is this email deliverable? Is this number a mobile? Some domains accept every address, so "catch-all" is a third answer |
 
 When two rows fit, use the lower cost option that you can check.
@@ -15,7 +15,7 @@ When two rows fit, use the lower cost option that you can check.
 ## The order to try
 
 1. Use the value that is already there, after you check it.
-2. Use code or a formula.
+2. Use code.
 3. Make one broad company or person enrichment. It often fills several fields in one call.
 4. Use Claygent for public facts, or a waterfall for private data.
 5. Use a premium provider only for the rows that are still empty and worth it.
@@ -101,7 +101,7 @@ Ask what decision the answer supports. Then choose the kind of source:
 **First try a better key, then another provider.** When a provider finds nothing, the domain or the name is often wrong. Find the LinkedIn company page and ask the same provider again. That usually helps more than a fourth provider with the same bad key.
 
 1. Put the best value first. That is price divided by how often it finds an answer, not the lowest price.
-2. Each step runs only if every step before it came back empty. Test the value, not only the status. A step can succeed and return nothing, or return 0 for "unknown". See `formulas.md`.
+2. Each step runs only if every step before it came back empty. Test the value, not only the status. A step can succeed and return nothing, or return 0 for "unknown". See `code-steps.md`.
 3. Validate after each step, not at the end, unless the waterfall that you use already does it. If an email fails, the next provider gets a chance.
 4. Stop at the first valid answer.
 5. Keep the name of the provider that found it. After 50 rows you will know which ones to remove.

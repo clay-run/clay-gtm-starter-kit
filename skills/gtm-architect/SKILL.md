@@ -68,7 +68,7 @@ Read the guides that the build needs:
 - `guides/prompts.md`: before you write any Claygent or AI prompt.
 - `guides/model-test.md`: before you choose a model for a step that runs on many rows, or that changes a CRM field, a score or a route. Never name a model from memory: read the live list.
 - `guides/cost.md`: before you state any cost.
-- `guides/formulas.md`: tested formulas for keys, waterfalls, final values, scores and rep assignment. Use them, do not write new ones.
+- `guides/code-steps.md`: tested Python functions for workflow code steps: match keys, waterfalls, final values, scores, rep assignment and safety checks. Use them, do not write new ones.
 
 Then use `plan-template.md`. Each use case file ends with a full example plan. Read it for how much detail to give. Keep it short: about two minutes to read for one workflow. Every step says what it does, what must be true for it to run, and what happens when it finds nothing.
 

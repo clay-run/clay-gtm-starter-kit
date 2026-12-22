@@ -95,7 +95,7 @@ List the values and the fill rate before you trust a filter. A blank can mean "n
 - Report both numbers, listings and companies.
 
 ### 5. Match against the CRM, twice
-1. **Before any paid step,** match on what you have: domain, LinkedIn page, phone, and a cleaned name plus city or postcode. See "Name keys" in `../guides/formulas.md`.
+1. **Before any paid step,** match on what you have: domain, LinkedIn page, phone, and a cleaned name plus city or postcode. See "Name key" in `../guides/code-steps.md`.
 2. Find the website for the rows that have none.
 3. **Match again on the confirmed domain.** This second pass found about 10% more known companies in one build *(measured)*. Without it, those become duplicates.
 
@@ -136,7 +136,7 @@ Check 10 to 20 rows with no writes. Then save 5, and then the rest. Search the C
 
 Keep the rejected companies, with the reason, where the next run can read them. If you do not, a scheduled run pays for the same rejects again. Mark them clearly so that nobody contacts them.
 
-If the user asks for tiers, use only known inputs and show the coverage. See "Score with coverage" in `../guides/formulas.md`. Check in the `searches` skill that a filter exists before you plan on it.
+If the user asks for tiers, use only known inputs and show the coverage. See "Score, when some inputs are missing" in `../guides/code-steps.md`. Check in the `searches` skill that a filter exists before you plan on it.
 
 ## Test
 

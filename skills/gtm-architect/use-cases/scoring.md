@@ -81,7 +81,7 @@ A missing value is not zero. Keep three answers apart:
 | One optional input is missing | Leave it out, and score on the rest. Show how much of the model you used |
 | A required input is missing, or less than 60% of the model is known | No score. Status "Needs data" |
 
-Mark each input as required or optional. Keep **score** and **coverage** in separate columns. A joined text such as "82, tier 1" cannot be sorted. See `../guides/formulas.md`.
+Mark each input as required or optional. Keep **score** and **coverage** in separate columns. A joined text such as "82, tier 1" cannot be sorted. See `../guides/code-steps.md`.
 
 **Decide what each check does when it does not know:**
 

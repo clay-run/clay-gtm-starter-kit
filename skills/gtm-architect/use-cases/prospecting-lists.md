@@ -105,7 +105,7 @@ On 99 accounts, this moved the number of empty accounts from 30 to 2, and qualif
 
 **Limit rung 4 at large companies.** In another build, a web agent ran on 131 empty enterprise accounts and found people at 11 *(measured)*. It costs credits when it finds nothing. Use it for top accounts, or for small businesses, where it works well.
 
-Test the running total, not "is it empty?". See `../guides/formulas.md`.
+Test the running total, not "is it empty?". See `../guides/code-steps.md`.
 
 ### 7. Contact details, for the people you chose
 

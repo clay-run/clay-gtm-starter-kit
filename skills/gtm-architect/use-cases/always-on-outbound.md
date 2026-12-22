@@ -79,7 +79,7 @@ If you have fewer, the flow runs dry. Say it now, with the choices: a slower pac
 >
 > **Clay O2.** **Gong Engage:** `gong-get-assigned-flows-for-prospect` returns `numberAssigned`. If the lookup failed, the value is blank, and a simple "is it 0?" check can let people in twice. **Do:** use `(!{{Get Assigned Flows}} ? false : {{Get Assigned Flows}}?.numberAssigned === 0)`. *(tested, 2026-12-22)*
 
-9. **A check that did not run must block.** Blank is not "no". See the send check in `../guides/formulas.md`.
+9. **A check that did not run must block.** Blank is not "no". See the send check in `../guides/code-steps.md`.
 10. Add to the sequence, with the CRM owner as the sender.
 11. **"Added" is not proof.** A sequencer can accept a person and leave them pending, for example when its own CRM connection cannot see the record. Read the status back. Before the first wave, watch one test person become active and get the first email.
 

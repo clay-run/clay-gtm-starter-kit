@@ -153,7 +153,7 @@ In one build of about 4,700 accounts, 21% needed a person *(measured)*. Tell the
 3. **Send for approval:** sensitive pairs, and every pair that would replace a parent that is already there. Include accounts that should have no parent but have one now, such as an investor. Clear the field only after approval.
 4. List merges for a CRM admin. Do not merge in the workflow.
 5. Log the old and new parent for each change, so it can be undone.
-6. **Block two bad writes in code:** an account that is its own parent, and a parent that is already below the child. See `../guides/formulas.md`.
+6. **Block two bad writes in code:** an account that is its own parent, and a parent that is already below the child. See `../guides/code-steps.md`.
 7. Start with one family of 3 to 5 accounts. Open it in the CRM, and check that no owner changed.
 
 **Know your CRM.** Salesforce has one field for the direct parent, so calculate the top parent and store it in its own field. HubSpot links companies with an association that has a direction. Read the available types first, then test one pair to see which side becomes the parent.

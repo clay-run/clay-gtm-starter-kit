@@ -34,7 +34,7 @@ Free, and it decides the rest of the plan.
 
 ## 2. Duplicates
 
-1. Clean domains, LinkedIn pages and names on every record. See `../guides/formulas.md`.
+1. Clean domains, LinkedIn pages and names on every record. See `../guides/code-steps.md`.
 2. Group accounts that share a domain, an external ID or a LinkedIn page. Group contacts by email or personal LinkedIn page, after the accounts are done.
 3. **Recommend a merge only when two independent keys agree.** Central phone numbers and shared inboxes join unrelated records. Do not trust an email or LinkedIn page that three or more different names share.
 4. **Hold out possible subsidiaries.** Any group with different HQ countries or different LinkedIn company pages goes to `account-hierarchies.md`, not to the merge list.

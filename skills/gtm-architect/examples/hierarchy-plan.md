@@ -46,7 +46,7 @@ Starts when all accounts are finished or marked failed.
 
 | Pair | Do |
 |---|---|
-| Not sensitive, no parent today | Write by record ID, after the parent check in `../guides/formulas.md` |
+| Not sensitive, no parent today | Write by record ID, after the parent check in `../guides/code-steps.md` |
 | Sensitive, or replaces a parent | Approval list, highest deal value first |
 | Parent is not in Salesforce | Missing list, no write |
 | Same company twice | Merge list for the admin, with what a merge does not move |

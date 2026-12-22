@@ -72,7 +72,7 @@ This step comes before every paid lookup. If not, you pay to research your own c
 Look for saved data first. If you have none, make one lookup, and save the result by clean domain for 30 to 90 days. **Every lead reads the saved result.** If it stays on the first lead only, the second person from that company never qualifies.
 
 ### 5. Qualify in code
-- "Checked and no" is 0. "Could not find out" is blank. See the score with coverage in `../guides/formulas.md`.
+- "Checked and no" is 0. "Could not find out" is blank. See the score with coverage in `../guides/code-steps.md`.
 - **Unknown size or region:** do not reject. Send it to the slow path or the queue.
 - **Unknown on an exclusion,** such as "is it a competitor?": let it through.
 - Something must read the result. A score after the spend, or a "do not contact" flag that no step reads, does nothing.
@@ -93,9 +93,9 @@ Each input to this rule must come from a named step. List them next to the code.
 - Use the company's HQ, not the place where the person sits.
 - **Use one table for countries,** with full names and codes. Homemade rules fail in silence: the first two letters of Germany are GE, which is Georgia. Run every country from your last 1,000 leads through it, and read what lands in "no rule".
 - Check that the owner is still active. Keep the rep list in a table, not in code.
-- Test round robin with one region. Some built-in versions rotate through the whole team and ignore the filter. A pick from a hash of the email always gives the same person the same rep. See `../guides/formulas.md`.
+- Test round robin with one region. Some built-in versions rotate through the whole team and ignore the filter. A pick from a hash of the email always gives the same person the same rep. See `../guides/code-steps.md`.
 
-> **Clay I1.** `distribute-leads-weighted-round-robin-from-table-view` can ignore its column filter and rotate through every rep in the view. It takes 30 reps at most. **Do:** make one view for each region, with only that region's reps. Or use the formula. Send 10 test leads for one region, and check each owner. *(seen in builds)*
+> **Clay I1.** `distribute-leads-weighted-round-robin-from-table-view` can ignore its column filter and rotate through every rep in the view. It takes 30 reps at most. **Do:** make one view for each region, with only that region's reps. Or use `pick_rep` in `../guides/code-steps.md`. Send 10 test leads for one region, and check each owner. *(seen in builds)*
 
 ### 7. Act
 1. **Claim, then alert.** First write "alert sent" for this lead or company, and only if it is not there yet. Then alert. Two people from one company can arrive in the same second, and the rep should get one message. If the alert fails, remove the claim.
