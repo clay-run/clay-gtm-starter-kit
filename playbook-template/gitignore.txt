@@ -1,0 +1,3 @@
+# Session notes can contain names of people and companies. Keep them on your computer.
+# Your rules and business facts are not ignored, so your team can share them.
+sessions/

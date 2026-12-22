@@ -1,0 +1,12 @@
+{
+  "name": "clay-gtm-starter-kit",
+  "owner": { "name": "Clay" },
+  "metadata": { "description": "The Clay GTM Architect starter kit" },
+  "plugins": [
+    {
+      "name": "clay-gtm-starter-kit",
+      "source": "./",
+      "description": "Plan and build Clay workflows for eight core go-to-market use cases, with a playbook that learns how your team builds."
+    }
+  ]
+}
