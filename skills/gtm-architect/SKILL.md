@@ -1,6 +1,7 @@
 ---
 name: gtm-architect
 description: Use first when someone wants to plan, design, build or review a go-to-market workflow in Clay. Covers prospecting lists, TAM sourcing, CRM enrichment and cleanup, account hierarchies, account and lead scoring, inbound routing, signal-based outbound and always-on outbound. Also use for "which provider should I use", "should this be Claygent or a waterfall", and "how should I set this up in Clay". Picks the use case, applies the team's own playbook, writes a plan, then builds and tests on a few rows.
+license: MIT
 ---
 
 # GTM architect

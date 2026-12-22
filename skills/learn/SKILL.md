@@ -1,6 +1,7 @@
 ---
 name: learn
 description: Turn corrections from recent Clay sessions into rules in the team's playbook, with approval for each one. Use after a build, or when someone says "learn from this", "remember how I did that", "update the playbook", "review my sessions", or asks to change or remove a rule.
+license: MIT
 ---
 
 # Learn from recent work

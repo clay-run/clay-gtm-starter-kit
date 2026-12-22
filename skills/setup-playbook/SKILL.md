@@ -1,6 +1,7 @@
 ---
 name: setup-playbook
 description: Set up the team's own playbook for the GTM architect. Creates a my-playbook folder with their business facts and their build rules, so that later builds follow them. Use for first-time setup, "set up my playbook", "make this learn how we build", or to update business facts.
+license: MIT
 ---
 
 # Set up the playbook

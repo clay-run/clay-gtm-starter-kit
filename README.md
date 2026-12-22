@@ -141,3 +141,7 @@ Fork it. Everything is in `skills/`.
 
 - **Change a default:** add a rule to your playbook first. Edit the kit only if everyone should get the change.
 - **Add a use case:** copy a file in `skills/gtm-architect/use-cases/`, then add one row to the table in `skills/gtm-architect/SKILL.md`.
+
+## License
+
+[MIT](LICENSE). You can use, change and share this kit. Keep the license notice in copies.
