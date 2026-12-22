@@ -66,6 +66,7 @@ The example where nothing was found is important. It shows the model that empty 
 
 ## Outreach copy
 
+- **Do not put a sample email in the prompt.** This is the one exception to the structure above. The model copies the sample into every draft. Describe the rules instead.
 - Pass only checked facts, each with its date and source. Never paste in raw research.
 - Four sentences at most: a true reason to write, the problem, how you help, and a small ask.
 - If there is no good fact, start with the problem. Do not invent a compliment.

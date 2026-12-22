@@ -70,11 +70,11 @@ A job post that asks for experience with a tool shows that they hire for it. It 
 4. Stop at the first valid answer.
 5. Keep the name of the provider that found it. After 50 rows you will know which ones to remove.
 
-Three or four providers is usually enough. If the last one finds almost nothing, remove it.
+Start with three or four providers. Add one only if a test shows that it finds values the others miss. If the last one finds almost nothing, remove it.
 
 ## When not to use Claygent
 
-- To find an email or a phone number.
+- To guess an email or a phone number. One exception: a small business often prints its contact details on its own site. Claygent can copy those, with the link.
 - To count, score, sort or compare dates. Use code.
 - To read text that is already in the row. Use an AI step with no web access.
 - To repeat a lookup that a provider does in one cheap call.

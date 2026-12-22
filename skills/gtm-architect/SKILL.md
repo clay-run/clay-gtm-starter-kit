@@ -65,7 +65,7 @@ Read the guides that the build needs:
 - `guides/cost.md`: before you state any cost.
 - `guides/formulas.md`: tested formulas for keys, waterfalls, final values, scores and rep assignment. Use them, do not write new ones.
 
-Then use `plan-template.md`. Read the closest example for how much detail to give: `examples/automated-inbound-plan.md`, `examples/tam-plan.md` or `examples/crm-plan.md`. Keep it short: about two minutes to read for one workflow. Every step says what it does, what must be true for it to run, and what happens when it finds nothing.
+Then use `plan-template.md`. Each use case file ends with a full example plan. Read it for how much detail to give. Keep it short: about two minutes to read for one workflow. Every step says what it does, what must be true for it to run, and what happens when it finds nothing.
 
 **Stop and get approval before you create or change anything in Clay.** An explicit request to build with no open questions counts as approval for the build and the small test. It does not cover the full run or writes to a live CRM. A new CRM field needs its own yes.
 
