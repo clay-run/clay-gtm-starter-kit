@@ -128,6 +128,8 @@ The playbook is separate from the kit, so you keep your rules when you update.
 
 ## What works in each agent
 
+The `.claude-plugin` and `.codex-plugin` folders only tell Claude Code and Codex how to install the kit. The skills are the same in every agent.
+
 | | Claude Code | Other agents |
 |---|---|---|
 | Plans, use cases, Clay notes, model tester | Yes | Yes |
